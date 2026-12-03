@@ -8,6 +8,8 @@
 
 作者：**红头巾新哥**。这套工具是我自己每天剪口播用的，开源出来给大家用。
 
+**[→ 使用教程](docs/使用教程.md)**　·　**[→ 案例](docs/案例.md)**　·　**[→ 让 AI 帮你装（AI-INSTALL）](AI-INSTALL.md)**
+
 ---
 
 ## 成片
@@ -80,6 +82,19 @@ npm run film -- render demo
 | 豆包、Kimi 网页版等只能聊天的 | 用片场页面复制粘贴；先把 `koubo\skills\dist\doubao\口播答卡-智能体设定.md` 里的设定发给它（豆包用免费的快速模式就行） |
 
 每条片开一个新对话，别让它看到别的片子的答案。
+
+### 技能（Skill）
+
+安装脚本会把这几个技能装进你的 AI（Claude Code、Codex 四个都装；Kimi Code 装前三个里的答卡、粗剪和配音片；WorkBuddy 打包答卡技能）：
+
+| 技能 | 干什么 | 在哪 |
+|---|---|---|
+| `koubo-cut` | 竖版一键出片：从原片开始，照卡答题，检查、渲染 | `koubo/skills/src/koubo-cut.md`（安装时按本机路径生成） |
+| `koubo-rough-cut` | 只做粗剪：去停顿、重说留后一遍、定响度、出字幕 | `skills/koubo-rough-cut/` |
+| `koubo-production` | 精剪：横版剪辑表、动效库、手写片子 | `skills/koubo-production/` |
+| `koubo-narration` | 人不出镜的配音片：配音 + 原稿 → 字幕 → 素材 → 片表 → 成片 | `skills/koubo-narration/` |
+
+不用安装脚本的话，把这些文件夹复制到你 AI 的技能目录（比如 `~/.claude/skills/`）也行。
 
 ---
 

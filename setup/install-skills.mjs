@@ -4,9 +4,11 @@
 //   node setup/install-skills.mjs --agent claude        指定一个或几个，逗号分开：claude,codex,kimi,agents,workbuddy,doubao
 //   node setup/install-skills.mjs --list                只列出会装到哪里，不动文件
 //   node setup/install-skills.mjs --home D:\假目录      把“用户目录”换成别处（测试用，不碰你真的技能目录）
-// 装两个技能：
+// 装这几个技能：
 //   koubo-cut         照卡答题出片（主线；技能里写着本机的 koubo 命令路径，由 koubo/skills/build.mjs 现生成）
 //   koubo-production  精剪：横版剪辑表、动效库、手写片子（给 Claude Code / Codex 这类会写代码的）
+//   koubo-rough-cut   粗剪：去停顿、重说留后一遍、定响度（单独粗剪时用）
+//   koubo-narration   人不出镜的配音片
 // 目标位置已有同名技能时，旧的先挪到 ~/.koubo-kit-backup/ 再装，不直接覆盖。工程搬家后重新跑一次即可。
 // 复制只用 copyFileSync、删除只用 unlinkSync：Node 25 的 cpSync / rmSync 遇中文路径会无声退出。
 import fs from 'node:fs';
@@ -32,11 +34,15 @@ if (b.status !== 0) {
 }
 const DIST = path.join(root, 'koubo', 'skills', 'dist');
 const PROD = path.join(root, 'skills', 'koubo-production');
+// 2026-12-03：再加粗剪、配音片（人不出镜）两个
+const ROUGH = path.join(root, 'skills', 'koubo-rough-cut');
+const NARR = path.join(root, 'skills', 'koubo-narration');
+const CODERS = (cut) => [['koubo-cut', path.join(DIST, cut, 'koubo-cut')], ['koubo-production', PROD], ['koubo-rough-cut', ROUGH], ['koubo-narration', NARR]];
 
 const TARGETS = {
-  claude: {name: 'Claude Code', dir: path.join(home, '.claude', 'skills'), detect: path.join(home, '.claude'), skills: [['koubo-cut', path.join(DIST, 'claude', 'koubo-cut')], ['koubo-production', PROD]]},
-  codex: {name: 'Codex', dir: path.join(home, '.codex', 'skills'), detect: path.join(home, '.codex'), skills: [['koubo-cut', path.join(DIST, 'codex', 'koubo-cut')], ['koubo-production', PROD]]},
-  kimi: {name: 'Kimi Code', dir: path.join(home, '.kimi-code', 'skills'), detect: path.join(home, '.kimi-code'), skills: [['koubo-cut', path.join(DIST, 'kimi', 'koubo-cut')]]},
+  claude: {name: 'Claude Code', dir: path.join(home, '.claude', 'skills'), detect: path.join(home, '.claude'), skills: CODERS('claude')},
+  codex: {name: 'Codex', dir: path.join(home, '.codex', 'skills'), detect: path.join(home, '.codex'), skills: CODERS('codex')},
+  kimi: {name: 'Kimi Code', dir: path.join(home, '.kimi-code', 'skills'), detect: path.join(home, '.kimi-code'), skills: [['koubo-cut', path.join(DIST, 'kimi', 'koubo-cut')], ['koubo-rough-cut', ROUGH], ['koubo-narration', NARR]]},
   agents: {name: '通用目录 ~/.agents/skills', dir: path.join(home, '.agents', 'skills'), detect: path.join(home, '.agents'), skills: [['koubo-cut', path.join(DIST, 'codex', 'koubo-cut')]]},
   workbuddy: {name: 'WorkBuddy（打成 ZIP，在技能面板里导入）', dir: path.join(root, 'out', 'skills-zip'), detect: null, zip: true, skills: [['koubo-cut', path.join(DIST, 'workbuddy', 'koubo-cut')]]},
   doubao: {name: '豆包 / 只能聊天的模型（用片场页面 + 一段设定）', dir: null, detect: null, skills: []},

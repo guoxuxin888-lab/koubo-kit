@@ -15,6 +15,7 @@ import {planFrom} from '../../rough-cut/src/judge.mjs';
 import {dropSpan, loadRows, overlapLen} from './rough-rows.mjs';
 import {checkRecheck, recheckRows, renderRecheck} from './recheck.mjs';
 import {typoRefs, unsupportedAdds} from './typo-ref.mjs';
+import {RC, projects} from './config.mjs';
 
 const KOUBO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const EXAMPLES = JSON.parse(fs.readFileSync(path.join(KOUBO, 'library', '例题.json'), 'utf8'));
@@ -290,8 +291,11 @@ const goldExamples = (caps, lines, w) => {
   const skip = sameRaw(w);
   const pool = [];
   for (const [id, g] of Object.entries(gold)) {
-    if (id.startsWith('_') || !g.captions || skip.has(id) || [...skip].some((s) => g.captions.includes(`/${s}/`))) continue;
-    const gc = JSON.parse(fs.readFileSync(path.join(STUDIO, g.captions), 'utf8'));
+    if (id.startsWith('_') || (!g.captions && !g.lines) || skip.has(id) || [...skip].some((s) => g.captions?.includes(`/${s}/`))) continue;
+    // 字幕可以直接写在标准答案里（g.lines，开源版这样带），否则读那条片的 captions.json；片子不在了就跳过（2026-12-03）
+    const capFile = g.captions ? path.join(STUDIO, g.captions) : null;
+    if (!g.lines && !fs.existsSync(capFile)) continue;
+    const gc = g.lines ?? JSON.parse(fs.readFileSync(capFile, 'utf8'));
     const gl = gc.lines ?? gc;
     if (clean(gl[0]?.text) === clean(caps[0]?.text)) continue; // 就是这条片（或它的拷贝）：不拿它自己的答案当例题
     for (const m of g.gold ?? []) if (gl[m.line - 1]) pool.push({text: gl[m.line - 1].text, key: m.keys?.[0] ?? '-'});
@@ -488,7 +492,7 @@ const render = (st, o, ctx) => {
     L.push('回法：只写要改的行：{"行号": "重点词"}；不要标的写 "-"。比如 {"25": "80分", "26": "-"}。重点词必须是这一行里连着的原字，2–5 个字最好，不要标“可以、就是、这个”。全片标一半左右的行。');
   } else if (card.kind === 'proof') {
     const b = sheet.blocks[card.block];
-    L.push('要做的事：口播讲到“做了什么 / 能做什么”，程序从作者做过的成片和截图里配了真画面。看每一样配得对不对。');
+    L.push('要做的事：口播讲到“做了什么 / 能做什么”，程序从你做过的成片和截图里配了真画面。看每一样配得对不对。');
     L.push('按意思配，不按字面：画面要演的是这句话说的那件事；候选只是和这句话沾了同一个词（比如都有“电脑”），说的不是一回事，就不要换过去。拿不准就用现在的。');
     for (const it of b.items) {
       const {n, text, opts} = proofCands(lib, caps, it);
@@ -1177,8 +1181,10 @@ const finish = async (st, o) => {
   }
   L.push('下一步（照顺序跑，不要跳）：');
   L.push(`  1. ${km} check --project ${o.project} --slug ${o.slug}`);
-  L.push(`  2. 检查“必须改”是 0 再渲：在 studio 目录 npm run film -- render ${o.slug}`);
-  L.push('  3. 渲完做母带：rough-cut 的 master（见开工卡第 7 步）');
+  // 写本机真路径（2026-12-03 开源：公开版没有 studio 目录）
+  const appDir = (projects()[o.project]?.app ?? 'studio').replace(/\\/g, '/');
+  L.push(`  2. 检查“必须改”是 0 再渲：在 ${appDir} 里跑 npm run film -- render ${o.slug}`);
+  L.push(`  3. 渲完做母带：${RC} master <渲出来的 Film.mp4> <交付文件.mp4>`);
   return L.join('\n');
 };
 

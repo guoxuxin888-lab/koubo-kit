@@ -35,3 +35,6 @@ out/
 # 配音片 setup 从横版拷来的字体和音效（每台机器自己生成）
 narration/public/brand/
 narration/public/claude-kit/
+
+# 导出工具的清单（私有那边用）
+.export-manifest.json

@@ -149,14 +149,6 @@
   },
   {
    "film": "ai-3630-finish",
-   "line": 5,
-   "text": "我自己配的一个魔法",
-   "key": "魔法",
-   "layout": "keyUnder",
-   "with": "比较稳定"
-  },
-  {
-   "film": "ai-3630-finish",
    "line": 9,
    "text": "一个APP直接可以付款的",
    "key": "付款",
