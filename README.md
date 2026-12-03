@@ -14,10 +14,15 @@
 
 ## 成片
 
-| 这条就是仓库里的示例：30 秒原片进去，出 24 秒成片 | 另一条：讲“用 AI 自动剪辑”的口播 |
-|---|---|
-| [![45岁以上高管出来动不动就摆架子](docs/showcase/demo-9674.jpg)](docs/showcase/demo-9674.mp4) | [![赶紧用上Gemini反重力自动剪辑](docs/showcase/gemini-antigravity.jpg)](docs/showcase/gemini-antigravity.mp4) |
-| **[▶ 看成片](docs/showcase/demo-9674.mp4)** · 原片在 [`examples/demo/`](examples/demo/) | **[▶ 看成片](docs/showcase/gemini-antigravity.mp4)** |
+**《45岁以上高管出来动不动就摆架子》**——仓库里的示例：30 秒手机原片进去，出 24 秒成片，没写一行代码。原片在 [`examples/demo/`](examples/demo/)。
+
+https://github.com/user-attachments/assets/f04b3e6d-15dc-4764-a134-a33c6e38f22a
+
+**《赶紧用上Gemini反重力自动剪辑》**——讲“用 AI 自动剪辑”的口播，讲到哪个工具就放那个工具的真画面。
+
+https://github.com/user-attachments/assets/29b2a9c6-664c-49fc-a27a-97e1d819d402
+
+更多成片（横版、人不出镜的配音片）见 **[案例](docs/案例.md)**。
 
 示例原片 `examples/demo/IMG_9674.mp4` 和它做好的样子（`portrait/src/films/demo`）都在仓库里：装好以后先渲它，确认环境没问题；再拿这条原片自己走一遍答卡，对照做好的样子看差在哪。
 
