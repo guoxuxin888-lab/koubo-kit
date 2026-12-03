@@ -121,9 +121,11 @@ if ($LASTEXITCODE -ne 0) { Fail '自检没通过，看上面打 ✗ 的几行。
 
 if (-not $SkipCheck) {
   Step '7/8 试渲：示例片 demo 的第 10 秒'
+  $app = Join-Path $root 'portrait'
   Push-Location $app
   & npm run film -- still demo 10 --full
   $code = $LASTEXITCODE
+  if ($code -ne 0) { Warn '第一次试渲没成功（第一次打包偶尔会碰上网络错），再试一次'; & npm run film -- still demo 10 --full; $code = $LASTEXITCODE }
   Pop-Location
   $still = Join-Path $app 'projects\demo\edit\stills\Film-10.00s.jpg'
   if ($code -ne 0 -or -not (Test-Path $still)) { Fail '试渲没成功：多半是浏览器或依赖，看上面的报错。' }
