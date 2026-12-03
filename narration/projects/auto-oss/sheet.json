@@ -1,0 +1,450 @@
+{
+  "title": "vibe-studio开源介绍（自动片表测试）",
+  "account": "",
+  "theme": "dark",
+  "voice": {
+    "src": "projects/auto-oss/voice.wav",
+    "gain": 0.5
+  },
+  "music": {
+    "src": "projects/auto-oss/music.wav",
+    "volume": [
+      [
+        0,
+        0.13
+      ],
+      [
+        "L61.end-1.2",
+        0.13
+      ],
+      [
+        "L61.end",
+        0
+      ]
+    ]
+  },
+  "srt": "source/字幕.srt",
+  "end": "L61.end",
+  "_auto": "由 scripts/draft.mjs 自动排（2026-12-01 版）；手改后再跑 draft 不会覆盖，要重排加 --force",
+  "scenes": [
+    {
+      "from": 0,
+      "type": "wall",
+      "images": [
+        "projects/auto-oss/assets/001-01-dark-gold.small.mp4",
+        "projects/auto-oss/assets/002-02-candlelight.small.mp4",
+        "projects/auto-oss/assets/003-03-red-stage.small.mp4",
+        "projects/auto-oss/assets/004-04-spotlight.small.mp4",
+        "projects/auto-oss/assets/005-05-plaster.small.mp4",
+        "projects/auto-oss/assets/006-06-line-figure.small.mp4",
+        "projects/auto-oss/assets/007-07-ornate.small.mp4",
+        "projects/auto-oss/assets/008-08-neon-graph.small.mp4",
+        "projects/auto-oss/assets/009-09-big-number.small.mp4",
+        "projects/auto-oss/assets/010-10-blueprint.small.mp4",
+        "projects/auto-oss/assets/011-11-cinnabar.small.mp4",
+        "projects/auto-oss/assets/012-12-vase-mural.small.mp4",
+        "projects/auto-oss/assets/013-13-shadow-puppet.small.mp4",
+        "projects/auto-oss/assets/014-14-layered-silhouette.small.mp4",
+        "projects/auto-oss/assets/015-15-flat-infographic.small.mp4",
+        "projects/auto-oss/assets/016-15b-geo-narrative.small.mp4",
+        "projects/auto-oss/assets/017-16-flat-people.small.mp4",
+        "projects/auto-oss/assets/018-17-nature.small.mp4",
+        "projects/auto-oss/assets/019-18-oil-painting.small.mp4",
+        "projects/auto-oss/assets/020-19-glowing-orbs.small.mp4",
+        "projects/auto-oss/assets/021-20-chat-contrast.small.mp4",
+        "projects/auto-oss/assets/022-21-cold-particles.small.mp4",
+        "projects/auto-oss/assets/023-22-pixel-curve.small.mp4"
+      ],
+      "count": {
+        "at": "L1",
+        "value": 23,
+        "unit": "段",
+        "label": "画面"
+      }
+    },
+    {
+      "from": "L2",
+      "type": "icon",
+      "items": [
+        {
+          "at": "L2",
+          "zh": "画师",
+          "neg": true
+        },
+        {
+          "at": "L3",
+          "zh": "剪辑",
+          "neg": true
+        },
+        {
+          "at": "L4",
+          "zh": "歌曲",
+          "neg": true
+        },
+        {
+          "at": "L6",
+          "zh": "代码",
+          "accent": true
+        }
+      ]
+    },
+    {
+      "from": "L7",
+      "type": "icon",
+      "items": [
+        {
+          "at": "L7",
+          "zh": "门槛",
+          "accent": true
+        }
+      ]
+    },
+    {
+      "from": "L9",
+      "type": "proof",
+      "media": "projects/auto-oss/assets/case-codex-half-year-p11.mp4",
+      "title": {
+        "at": "L9",
+        "zh": "我把这套东西直接开源"
+      },
+      "source": "vibe-oss"
+    },
+    {
+      "from": "L11",
+      "type": "versus",
+      "left": {
+        "at": "L11",
+        "kicker": "以前",
+        "zh": "你做一个2分钟的\n知识动画"
+      },
+      "right": {
+        "at": "L14",
+        "kicker": "现在",
+        "zh": "两分钟直接就干到了",
+        "sub": {
+          "at": "L15",
+          "zh": "6000到1万了"
+        }
+      }
+    },
+    {
+      "from": "L16",
+      "type": "numbers",
+      "items": [
+        {
+          "at": "L16",
+          "prefix": "至少 ",
+          "value": 2,
+          "unit": "个星期",
+          "label": "排期"
+        }
+      ]
+    },
+    {
+      "from": "L17",
+      "type": "icon",
+      "items": [
+        {
+          "at": "L17",
+          "zh": "钻木取火",
+          "accent": true
+        }
+      ]
+    },
+    {
+      "from": "L19",
+      "type": "proof",
+      "media": "projects/auto-oss/assets/007-07-ornate.mp4",
+      "title": {
+        "at": "L19",
+        "zh": "我这个三国演义第三集1分40秒"
+      },
+      "source": "vibe 画风示意片"
+    },
+    {
+      "from": "L21",
+      "type": "icon",
+      "items": [
+        {
+          "at": "L21",
+          "zh": "出片",
+          "accent": true
+        }
+      ]
+    },
+    {
+      "from": "L22",
+      "type": "numbers",
+      "items": [
+        {
+          "at": "L22",
+          "value": 160,
+          "unit": "块钱",
+          "label": "我包月的会员是"
+        },
+        {
+          "at": "L23",
+          "value": 10,
+          "unit": "块钱左右",
+          "label": "算下来一条视频不要到"
+        }
+      ]
+    },
+    {
+      "from": "L24",
+      "type": "versus",
+      "left": {
+        "at": "L24",
+        "kicker": "以前",
+        "zh": "可能是要去到一万"
+      },
+      "right": {
+        "at": "L25",
+        "kicker": "现在",
+        "zh": "十几块钱",
+        "sub": {
+          "at": "L26",
+          "zh": "以前你做3到4个星期"
+        }
+      }
+    },
+    {
+      "from": "L27",
+      "type": "numbers",
+      "items": [
+        {
+          "at": "L27",
+          "value": 2,
+          "unit": "个星期",
+          "label": "现在"
+        }
+      ]
+    },
+    {
+      "from": "L28",
+      "type": "icon",
+      "items": [
+        {
+          "at": "L28",
+          "zh": "里面",
+          "accent": true
+        }
+      ]
+    },
+    {
+      "from": "L29",
+      "type": "reel",
+      "title": {
+        "at": "L29",
+        "zh": "22种的画风"
+      },
+      "items": [
+        {
+          "at": "L29+2.07",
+          "media": "projects/auto-oss/assets/001-01-dark-gold.mp4",
+          "zh": "暗金物证"
+        },
+        {
+          "at": "L30",
+          "media": "projects/auto-oss/assets/003-03-red-stage.mp4",
+          "zh": "红黑舞台"
+        },
+        {
+          "at": "L31",
+          "media": "projects/auto-oss/assets/013-13-shadow-puppet.mp4",
+          "zh": "皮影剪纸"
+        },
+        {
+          "at": "L31+1.31",
+          "media": "projects/auto-oss/assets/012-12-vase-mural.mp4",
+          "zh": "古希腊陶罐"
+        },
+        {
+          "at": "L32",
+          "media": "projects/auto-oss/assets/010-10-blueprint.mp4",
+          "zh": "建筑蓝图"
+        },
+        {
+          "at": "L33",
+          "media": "projects/auto-oss/assets/008-08-neon-graph.mp4",
+          "zh": "霓虹线图"
+        }
+      ],
+      "source": "画风图鉴示意片"
+    },
+    {
+      "from": "L34",
+      "type": "icon",
+      "items": [
+        {
+          "at": "L34",
+          "zh": "心理学"
+        },
+        {
+          "at": "L36",
+          "zh": "示意片"
+        },
+        {
+          "at": "L37",
+          "zh": "开做",
+          "accent": true
+        }
+      ]
+    },
+    {
+      "from": "L38",
+      "type": "icon",
+      "items": [
+        {
+          "at": "L38",
+          "zh": "原创"
+        },
+        {
+          "at": "L39",
+          "zh": "找歌",
+          "neg": true
+        },
+        {
+          "at": "L40",
+          "zh": "版权",
+          "neg": true
+        }
+      ]
+    },
+    {
+      "from": "L41",
+      "type": "icon",
+      "items": [
+        {
+          "at": "L41",
+          "zh": "技能"
+        },
+        {
+          "at": "L42",
+          "zh": "写稿"
+        },
+        {
+          "at": "L43",
+          "zh": "做片",
+          "accent": true
+        }
+      ]
+    },
+    {
+      "from": "L44",
+      "type": "icon",
+      "items": [
+        {
+          "at": "L44",
+          "zh": "开源"
+        },
+        {
+          "at": "L46",
+          "zh": "AI",
+          "accent": true
+        }
+      ]
+    },
+    {
+      "from": "L47",
+      "type": "proof",
+      "media": "projects/auto-oss/assets/case-codex-half-year-p05.mp4",
+      "title": {
+        "at": "L47",
+        "zh": "让它自己读自己装"
+      },
+      "source": "vibe-oss"
+    },
+    {
+      "from": "L49",
+      "type": "icon",
+      "items": [
+        {
+          "at": "L49",
+          "zh": "装好",
+          "accent": true
+        }
+      ]
+    },
+    {
+      "from": "L50",
+      "type": "numbers",
+      "items": [
+        {
+          "at": "L50",
+          "value": 15,
+          "unit": "秒",
+          "label": "它先给你出一个"
+        }
+      ]
+    },
+    {
+      "from": "L51",
+      "type": "icon",
+      "items": [
+        {
+          "at": "L51",
+          "zh": "风格"
+        },
+        {
+          "at": "L52",
+          "zh": "全篇"
+        },
+        {
+          "at": "L53",
+          "zh": "时代",
+          "accent": true
+        }
+      ]
+    },
+    {
+      "from": "L54",
+      "type": "icon",
+      "items": [
+        {
+          "at": "L54",
+          "zh": "改变"
+        },
+        {
+          "at": "L55",
+          "zh": "打火机"
+        },
+        {
+          "at": "L56",
+          "zh": "火柴",
+          "neg": true
+        }
+      ]
+    },
+    {
+      "from": "L57",
+      "type": "icon",
+      "items": [
+        {
+          "at": "L57",
+          "zh": "视频"
+        },
+        {
+          "at": "L59",
+          "zh": "AI"
+        },
+        {
+          "at": "L60",
+          "zh": "自己装",
+          "accent": true
+        }
+      ]
+    },
+    {
+      "from": "L61",
+      "type": "icon",
+      "items": [
+        {
+          "at": "L61",
+          "zh": "试一下",
+          "accent": true
+        }
+      ]
+    }
+  ]
+}

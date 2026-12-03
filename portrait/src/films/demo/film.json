@@ -1,0 +1,79 @@
+{
+ "schema": "koubo.sheet/1",
+ "title": "45岁以上高管出来动不动就摆架子",
+ "music": {
+  "bpm": 104,
+  "file": "music.wav"
+ },
+ "captions": {
+  "keep": [
+   "45岁以上",
+   "高管",
+   "尊敬他",
+   "什么总",
+   "摆架子",
+   "年轻人",
+   "摆身份",
+   "神经病"
+  ],
+  "marks": [
+   {
+    "line": 1,
+    "key": "特别奇怪",
+    "role": "claim"
+   },
+   {
+    "line": 2,
+    "key": "45岁以上",
+    "role": "number"
+   },
+   {
+    "line": 4,
+    "key": "尊敬他",
+    "role": "claim",
+    "layout": "block"
+   },
+   {
+    "line": 7,
+    "key": "以前是什么总",
+    "role": "contrast"
+   },
+   {
+    "line": 9,
+    "key": "不高兴了",
+    "role": "emotion"
+   },
+   {
+    "line": 11,
+    "key": "谁给他面子",
+    "role": "question"
+   },
+   {
+    "line": 13,
+    "key": "摆架子",
+    "role": "claim"
+   },
+   {
+    "line": 15,
+    "key": "像神经病",
+    "role": "emotion"
+   }
+  ]
+ },
+ "blocks": [
+  {
+   "type": "talk",
+   "shape": "full"
+  },
+  {
+   "type": "talk",
+   "shape": "push",
+   "from": "13"
+  },
+  {
+   "type": "talk",
+   "shape": "full",
+   "from": "15"
+  }
+ ]
+}

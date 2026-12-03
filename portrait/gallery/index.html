@@ -1,0 +1,1226 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude 版动效库</title>
+<style>
+  :root { --bg:#100E0C; --card:#1C1915; --line:#3A342D; --ink:#FFF8EF; --muted:#A99F92; --yellow:#FFC533; --red:#E11916; --teal:#1D7F78; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Noto Sans SC","Microsoft YaHei",sans-serif; }
+  header, main { max-width:1480px; margin:0 auto; padding:0 24px; }
+  header { padding-top:32px; }
+  h1 { margin:0 0 8px; font-size:32px; }
+  h1 small { font-size:15px; color:var(--muted); font-weight:500; margin-left:10px; }
+  header p { margin:0 0 6px; color:var(--muted); font-size:14px; line-height:1.7; }
+  .reel { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:20px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; margin:20px 0 8px; }
+  .reel video, .reel img { width:100%; border-radius:10px; background:#000; display:block; }
+  .reel h2 { margin:4px 0 8px; font-size:20px; }
+  .reel p, .reel li { font-size:14px; line-height:1.7; color:#E5DCCF; }
+  .reel ol { margin:6px 0 0; padding-left:20px; }
+  nav { position:sticky; top:0; z-index:2; background:rgba(16,14,12,.95); border-bottom:1px solid var(--line); margin-top:18px; }
+  nav .inner { max-width:1480px; margin:0 auto; padding:12px 24px; display:flex; flex-wrap:wrap; gap:8px; }
+  nav button { background:#27231E; color:var(--ink); border:1px solid var(--line); border-radius:999px; padding:6px 14px; font-size:14px; cursor:pointer; }
+  nav button.on { background:var(--yellow); color:#141414; border-color:var(--yellow); }
+  section h2 { font-size:21px; margin:30px 0 4px; }
+  section > p { margin:0 0 14px; color:var(--muted); font-size:14px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+  .media { position:relative; aspect-ratio:9/16; background:#000; }
+  .media img, .media video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .media video { opacity:0; transition:opacity .2s; }
+  .card:hover .media video { opacity:1; }
+  .play { position:absolute; right:8px; bottom:8px; font-size:12px; padding:2px 8px; border-radius:999px; background:rgba(0,0,0,.6); color:#ddd; }
+  .card:hover .play { display:none; }
+  .body { padding:12px 14px 14px; }
+  .row { display:flex; justify-content:space-between; align-items:center; }
+  .code { font-weight:800; color:var(--yellow); }
+  .layer { font-size:12px; padding:2px 8px; border-radius:999px; border:1px solid var(--line); color:var(--muted); }
+  h3 { margin:6px 0; font-size:18px; }
+  p { margin:4px 0; font-size:13px; line-height:1.6; }
+  .when { color:var(--ink); }
+  .meta { color:var(--muted); }
+  code { font-size:12px; color:#E7D6BF; word-break:break-all; }
+  footer { max-width:1480px; margin:40px auto 60px; padding:0 24px; color:var(--muted); font-size:13px; line-height:1.7; }
+  @media (max-width:760px) { .reel { grid-template-columns:1fr; } header, main, nav .inner, footer { padding-left:16px; padding-right:16px; } .grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Claude 版动效库 <small>81 个模板 · 2026-10-09</small></h1>
+  <p>从 23 条参考视频从头拆解（拆解笔记：<code>gallery/analysis/</code>），没有沿用 Codex 版的家族划分和代码。按“口播在干什么”分成 6 层。</p>
+  <p>代码：<code>src/claude-kit/</code>，统一从 <code>src/claude-kit/index.ts</code> 导入。Studio：「Claude版动效库」文件夹。</p>
+  <div class="reel">
+    <div><img src="thumbs/CK-PortraitCase.jpg" alt="样片"></div>
+    <div>
+      <h2>《普洗精洗投放》22 秒竖版样片</h2>
+      <p>整段 60 秒原片（02_aroll/AI写脚本一股AI味.mov）+ 原字幕，按真实成片的方式套模板：点名快切 → 手持卡 → 稿纸堆 → 彩条梗 → 章节卡/签 → 卡片矩阵 → 分层架构 → 两侧对照 → 文档聚焦 → 步骤轨。Studio 合成：<code>CK-PortraitCase</code></p>
+      <p><b>和 Codex 版对比：</b></p>
+      <ol>
+        <li>同一段素材：Codex 版看 Studio「模板目录」→ <code>Kit-Director-Module-Preview</code>（同一期的 7 个片段）。</li>
+        <li>同一种手法：对照下面每张卡的“参考”栏，在 Codex 目录里找同类家族并排看。</li>
+        <li>看三件事：节奏是否跟口播、画面是否挡脸、同一张图能不能反复回访。</li>
+      </ol>
+    </div>
+  </div>
+</header>
+<nav><div class="inner"><button class="on" data-f="all">全部 81</button><button data-f="系统层">系统层 23</button><button data-f="讲述层">讲述层 19</button><button data-f="证据层">证据层 16</button><button data-f="结构层">结构层 19</button><button data-f="实操层">实操层 3</button><button data-f="插入层">插入层 1</button></div></nav>
+<main>
+<section data-layer="系统层"><h2>系统层</h2><p>不管讲什么都在的常驻元素：人物机位、章节签、步骤轨、母题底。</p><div class="grid">
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK01-Presenter.jpg" alt="CK01 人物机位" loading="lazy">
+      <video src="previews/CK01-Presenter.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK01</span><span class="layer">系统层</span></div>
+      <h3>人物机位</h3>
+      <p class="when">什么时候用：任何时候：讲图时人物缩成圆窗/方窗/侧窗，强调时推近</p>
+      <p class="meta"><b>组件</b> <code>Presenter · usePresenterGeo</code></p>
+      <p class="meta"><b>Studio</b> <code>CK01-Presenter</code></p>
+      <p class="meta"><b>参考</b> 全部 22 条</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK02-Chapter.jpg" alt="CK02 章节卡 → 章节签" loading="lazy">
+      <video src="previews/CK02-Chapter.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK02</span><span class="layer">系统层</span></div>
+      <h3>章节卡 → 章节签</h3>
+      <p class="when">什么时候用：“第一…”“接下来说…”换段落；签会一直留在左上角</p>
+      <p class="meta"><b>组件</b> <code>Chapter · ChapterTag</code></p>
+      <p class="meta"><b>Studio</b> <code>CK02-Chapter</code></p>
+      <p class="meta"><b>参考</b> V02 V05 V09 V14 V17 V19</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK03-StepRail.jpg" alt="CK03 步骤轨 · 金属卡" loading="lazy">
+      <video src="previews/CK03-StepRail.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK03</span><span class="layer">系统层</span></div>
+      <h3>步骤轨 · 金属卡</h3>
+      <p class="when">什么时候用：“分三步”“有几条”：先平铺看全局，讲到哪步收成侧栏、右边展开内容</p>
+      <p class="meta"><b>组件</b> <code>StepDeck（金属卡）· StepRail（轻量）</code></p>
+      <p class="meta"><b>Studio</b> <code>CK03-StepRail</code></p>
+      <p class="meta"><b>参考</b> V05 V10 V11 V18 · 并入 Codex F03</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK04-Backdrop.jpg" alt="CK04 母题底" loading="lazy">
+      <video src="previews/CK04-Backdrop.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK04</span><span class="layer">系统层</span></div>
+      <h3>母题底</h3>
+      <p class="when">什么时候用：图形场景的底；一期选一种母题，全片统一</p>
+      <p class="meta"><b>组件</b> <code>Backdrop · RingTunnel</code></p>
+      <p class="meta"><b>Studio</b> <code>CK04-Backdrop</code></p>
+      <p class="meta"><b>参考</b> V03 V07 V12 V14 V17 V19</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK32-SpeakerBar.jpg" alt="CK32 说话人字幕条" loading="lazy">
+      <video src="previews/CK32-SpeakerBar.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK32</span><span class="layer">系统层</span></div>
+      <h3>说话人字幕条</h3>
+      <p class="when">什么时候用：对谈 / 采访：头像 + 双语字幕条，换人只换头像</p>
+      <p class="meta"><b>组件</b> <code>SpeakerBar</code></p>
+      <p class="meta"><b>Studio</b> <code>CK32-SpeakerBar</code></p>
+      <p class="meta"><b>参考</b> V10</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK33-AIBadge.jpg" alt="CK33 合规角标" loading="lazy">
+      <video src="previews/CK33-AIBadge.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK33</span><span class="layer">系统层</span></div>
+      <h3>合规角标</h3>
+      <p class="when">什么时候用：AI 生成画面 / 示例数据 / 模拟演示的右上角标</p>
+      <p class="meta"><b>组件</b> <code>AIBadge</code></p>
+      <p class="meta"><b>Studio</b> <code>CK33-AIBadge</code></p>
+      <p class="meta"><b>参考</b> V14</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK34-Recap.jpg" alt="CK34 片尾回顾" loading="lazy">
+      <video src="previews/CK34-Recap.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK34</span><span class="layer">系统层</span></div>
+      <h3>片尾回顾</h3>
+      <p class="when">什么时候用：片尾回放关键画面 + 谢谢观看</p>
+      <p class="meta"><b>组件</b> <code>Recap</code></p>
+      <p class="meta"><b>Studio</b> <code>CK34-Recap</code></p>
+      <p class="meta"><b>参考</b> V05 V06 V10 V11 V21</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK44-TitleForge.jpg" alt="CK44 字标三式" loading="lazy">
+      <video src="previews/CK44-TitleForge.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK44</span><span class="layer">系统层</span></div>
+      <h3>字标三式</h3>
+      <p class="when">什么时候用：片头字标、章节大标题、口号落版：blocks 黑白方块从右往左拼字 / ruler 大字收紧落定 + 刻度尺 / spacing 字距收拢去模糊</p>
+      <p class="meta"><b>组件</b> <code></code></p>
+      <p class="meta"><b>Studio</b> <code>CK44-TitleForge</code></p>
+      <p class="meta"><b>参考</b> 参考片 0:10 2:05 2:11 · 《Agent + Remotion》参考片 2026-10-18 入库</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK47-PortraitCaptions.jpg" alt="CK47 竖版字幕" loading="lazy">
+      <video src="previews/CK47-PortraitCaptions.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK47</span><span class="layer">系统层</span></div>
+      <h3>竖版字幕</h3>
+      <p class="when">什么时候用：竖版全片字幕：下三分之一，得意黑 64px、无底色、阴影 90%；一次一行、每行 ≤10 字，超了在词与词之间断开、后半句接着出，行业词 / 重点词不拆（只认最终 SRT 派生字幕）</p>
+      <p class="meta"><b>组件</b> <code></code></p>
+      <p class="meta"><b>Studio</b> <code>CK47-PortraitCaptions</code></p>
+      <p class="meta"><b>参考</b> 洗车精剪样片字幕排法 · </p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK48-PunchZoom.jpg" alt="CK48 节奏推镜" loading="lazy">
+      <video src="previews/CK48-PunchZoom.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK48</span><span class="layer">系统层</span></div>
+      <h3>节奏推镜</h3>
+      <p class="when">什么时候用：竖版留存主节奏：重点句推近、说完拉回；ease 缓推 0.65s（1.0→1.13），snap 跳切推镜给反转和狠话；可按重点词自动生成</p>
+      <p class="meta"><b>组件</b> <code></code></p>
+      <p class="meta"><b>Studio</b> <code>CK48-PunchZoom</code></p>
+      <p class="meta"><b>参考</b> 竖版专属 · 2026-10-18</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK50-TopTitle.jpg" alt="CK50 顶部标题条" loading="lazy">
+      <video src="previews/CK50-TopTitle.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK50</span><span class="layer">系统层</span></div>
+      <h3>顶部标题条</h3>
+      <p class="when">什么时候用：全程挂在头顶的问题 / 判断标题 + 栏目签，刷到就知道这条讲什么；平台顶栏下、脸上方，最多两行</p>
+      <p class="meta"><b>组件</b> <code></code></p>
+      <p class="meta"><b>Studio</b> <code>CK50-TopTitle</code></p>
+      <p class="meta"><b>参考</b> 竖版专属 · 2026-10-18</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK51-SplitStage.jpg" alt="CK51 图不挡人 · 人物上移 / 底部托盘" loading="lazy">
+      <video src="previews/CK51-SplitStage.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK51</span><span class="layer">系统层</span></div>
+      <h3>图不挡人 · 人物上移 / 底部托盘</h3>
+      <p class="when">什么时候用：卡片和图不压人：2–4 秒的短卡片（手持卡、巨数、引语）用人物上移 liftShots（胸前一块 ≤500×200 的小签不上移，2026-11-09 定），卡片落下半屏；要细看的证据 / 图表 / 截图用人物上移 + 底部托盘 BottomSheet；需要明显分区（前后对照）才用带框的上人下图 SplitStage</p>
+      <p class="meta"><b>组件</b> <code></code></p>
+      <p class="meta"><b>Studio</b> <code>CK51-SplitStage</code></p>
+      <p class="meta"><b>参考</b> 竖版专属 · 2026-10-18</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK51-Compare.jpg" alt="CK51 图不挡人 · 三种版式对比" loading="lazy">
+      <video src="previews/CK51-Compare.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK51</span><span class="layer">系统层</span></div>
+      <h3>图不挡人 · 三种版式对比</h3>
+      <p class="when">什么时候用：同一段手持卡 / 数据图分别用 A 上人下图、B 人物上移（liftShots）、C 底部托盘（BottomSheet）演一遍，选版式用</p>
+      <p class="meta"><b>组件</b> <code></code></p>
+      <p class="meta"><b>Studio</b> <code>CK51-Compare</code></p>
+      <p class="meta"><b>参考</b> 2026-10-19 作者同意做样片对比</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK52-CaptionFX.jpg" alt="CK52 字幕动效 · 关键句花字" loading="lazy">
+      <video src="previews/CK52-CaptionFX.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK52</span><span class="layer">系统层</span></div>
+      <h3>字幕动效 · 关键句花字</h3>
+      <p class="when">什么时候用：关键句花字（不是全片字幕）：钩子、反转、数字、结论、要记住的词、收尾 CTA——30 种版式 + 3 种强调 + 15 种情绪词（2026-10-20 加人名条 7 式 / 残影 / 聚合 / 大字归位），每种写了场合（FX_WHEN）；动效 + 音效两层配对（fxSfx：动势 + 落点，1 秒最多 2 个）；颜色字体用本工程品牌（FX_THEME，可按片子改）；第二拍 t2 对准口播说出关键词；普通字幕用 fxMuteLines 让位；5–8 秒最多一次</p>
+      <p class="meta"><b>组件</b> <code></code></p>
+      <p class="meta"><b>Studio</b> <code>CK52-CaptionFX</code></p>
+      <p class="meta"><b>参考</b> 《字幕高级感排版》参考片 4 条 32 段 + 第二批字幕片 5 条 66 段逐段拆解（CaptionFX.refs.ts）· 只学动效 / 音效 / 场合，不学颜色字体 · 2026-10-19 · 横竖版同一文件</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK52b-CaptionFX-InContext.jpg" alt="CK52 字幕动效 · 实拍用法" loading="lazy">
+      <video src="previews/CK52b-CaptionFX-InContext.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK52</span><span class="layer">系统层</span></div>
+      <h3>字幕动效 · 实拍用法</h3>
+      <p class="when">什么时候用：同 CK52：在真实口播里怎么用——关键句换成花字（t2 对准说到关键词的那一下），竖版人物上移、花字放胸前，普通字幕用 fxMuteLines 让位，音效 fxSfx 自动挑</p>
+      <p class="meta"><b>组件</b> <code></code></p>
+      <p class="meta"><b>Studio</b> <code>CK52b-CaptionFX-InContext</code></p>
+      <p class="meta"><b>参考</b> CK52 配套实拍示例 · 2026-10-19</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK52c-CaptionFX-Act.jpg" alt="CK52 字幕动效 · 情绪词表演" loading="lazy">
+      <video src="previews/CK52c-CaptionFX-Act.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK52</span><span class="layer">系统层</span></div>
+      <h3>字幕动效 · 情绪词表演</h3>
+      <p class="when">什么时候用：吐槽、调侃、情绪词、反转后的感叹：字自己演出词义（碰碰车撞扁、拉链咬合、撕裂、说三遍、逐字倒下……），声音是这个动作的拟声，一种动作只配一个声；综艺感强，一条片子 1–2 次</p>
+      <p class="meta"><b>组件</b> <code></code></p>
+      <p class="meta"><b>Studio</b> <code>CK52c-CaptionFX-Act</code></p>
+      <p class="meta"><b>参考</b> 第二批第 06 条 20 组“动画 + 音效”（做了有声音的 15 种）· 2026-10-20</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/VI-IconsInKit.jpg" alt="VI VI 图标进老模板" loading="lazy">
+      <video src="previews/VI-IconsInKit.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">VI</span><span class="layer">系统层</span></div>
+      <h3>VI 图标进老模板</h3>
+      <p class="when">什么时候用：VI 3D 图标（kit-vi，155 个）放进老模板：object / obj 写 vi-xxx（如 vi-laptop-computer），卡片、底色、动效保持原模板（作者 2026-10-29 定：图标用 VI，卡片不改）</p>
+      <p class="meta"><b>组件</b> <code></code></p>
+      <p class="meta"><b>Studio</b> <code>VI-IconsInKit</code></p>
+      <p class="meta"><b>参考</b> public/UI/vi-3d-icons · core/vi-icons.ts 的 VI_OBJ · 2026-10-29</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK53-StageLayout.jpg" alt="CK53 人物 × 画面 主次版式" loading="lazy">
+      <video src="previews/CK53-StageLayout.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK53</span><span class="layer">系统层</span></div>
+      <h3>人物 × 画面 主次版式</h3>
+      <p class="when">什么时候用：口播里要给画面让位时，按“谁是主角”挑人物框位置：满屏 / 上画面下人物 / 上人物下画面 / 画面为主人物小卡 / 人物为主画面小卡 / 人物居中背景虚化（可加弧形字）/ 人物边角 + 标题大字 / 画面满屏人物右下 / 蒙版切块局部特写；框之间 0.45 秒缓动变形，人声不断；一条片子切 2–3 种，切换落在句子之间；STAGE_CAPTION_Y 给每种版式的字幕高度</p>
+      <p class="meta"><b>组件</b> <code></code></p>
+      <p class="meta"><b>Studio</b> <code>CK53-StageLayout</code></p>
+      <p class="meta"><b>参考</b> 参考片第二批 10（人物画面 5 种主次）/ 09（6 种分区）/ 11（7 个人物画面手法）· 只学版式和变形，不学颜色字体 · 2026-10-20 · 竖版专属</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK53b-CardCaption.jpg" alt="CK53 人物 × 画面 · 居中圆角卡 + 两行字幕" loading="lazy">
+      <video src="previews/CK53b-CardCaption.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK53</span><span class="layer">系统层</span></div>
+      <h3>人物 × 画面 · 居中圆角卡 + 两行字幕</h3>
+      <p class="when">什么时候用：一句话里后半句是重点（“最后记住的是 / 以后不要再来了”）：人物 0.45 秒缩成画面中间一张圆角竖卡（带 6° 斜、0.6 秒转正），卡下两行字——第一行白、第二行红色更大 0.15 秒从左往右擦出；这段普通字幕让位</p>
+      <p class="meta"><b>组件</b> <code></code></p>
+      <p class="meta"><b>Studio</b> <code>CK53b-CardCaption</code></p>
+      <p class="meta"><b>参考</b> 竖版字幕参考 S02 8.1–9.2 · 逐帧 b2/fS2b · 2026-11-09 · 竖版变体</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK53c-TitleFlank.jpg" alt="CK53 人物 × 画面 · 顶部标题卡 + 两侧巨字夹人" loading="lazy">
+      <video src="previews/CK53c-TitleFlank.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK53</span><span class="layer">系统层</span></div>
+      <h3>人物 × 画面 · 顶部标题卡 + 两侧巨字夹人</h3>
+      <p class="when">什么时候用：开一个新话题再下一个强判断（“口碑 / 服务不好”）：头顶一张暗色标题卡 0.2 秒滑下（大标题红、小标题打字式出），再在人物两边各冲进一列金色巨字（带模糊落定）；人物不动</p>
+      <p class="meta"><b>组件</b> <code></code></p>
+      <p class="meta"><b>Studio</b> <code>CK53c-TitleFlank</code></p>
+      <p class="meta"><b>参考</b> 竖版字幕参考 S02 2.8–4.8 · 逐帧 b2/fS2a · 2026-11-09 · 竖版变体</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK80-BandStage.jpg" alt="CK80 中带素材 · 人不离场" loading="lazy">
+      <video src="previews/CK80-BandStage.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK80</span><span class="layer">系统层</span></div>
+      <h3>中带素材 · 人不离场</h3>
+      <p class="when">什么时候用：竖版 B-roll 默认版式：讲到一件事要给看得见的东西（门店实拍、施工过程、新闻画面）又不想让人消失——横素材放中间一条带、背后同一素材虚化铺满，人物缩成右上圆头像（嘴一直在动），左上章节签跨镜头常驻；人物 ↔ 中带 0.45 秒平滑过渡（中带从中线打开、人物缩成头像），带里连切 0.2 秒叠化，一句话可连切 2–4 个镜头；字幕在带下方（CK47 默认位置）</p>
+      <p class="meta"><b>组件</b> <code></code></p>
+      <p class="meta"><b>Studio</b> <code>CK80-BandStage</code></p>
+      <p class="meta"><b>参考</b> 小Lin说 12 条竖版口播（M01 0:20、M07 0:14、M12 1:10…）· 逐帧 d2/B1–B3 · 2026-11-09 · 竖版专属</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK87-YearRuler.jpg" alt="CK87 竖向年份尺" loading="lazy">
+      <video src="previews/CK87-YearRuler.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK87</span><span class="layer">系统层</span></div>
+      <h3>竖向年份尺</h3>
+      <p class="when">什么时候用：讲一段经历 / 发展史（门店几年、“本来 / 最后 / 以后”）：配 CK80 中带，左边一根竖尺，当前格变大变黄，指针 0.35 秒滑过去；每挪一格一声轻点击</p>
+      <p class="meta"><b>组件</b> <code></code></p>
+      <p class="meta"><b>Studio</b> <code>CK87-YearRuler</code></p>
+      <p class="meta"><b>参考</b> 小Lin说 M07 0:50–0:56 · 逐帧 b2/Y1 fY · 2026-11-09 · 竖版专属</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK88-StageShift.jpg" alt="CK88 人物框变形" loading="lazy">
+      <video src="previews/CK88-StageShift.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK88</span><span class="layer">系统层</span></div>
+      <h3>人物框变形</h3>
+      <p class="when">什么时候用：整段口播里人物框跟着内容换：讲话以圆为主（头顶左右小圆、左中 / 右中大圆、正中大圆嵌在圆环人群里），讲重点、要看清表情变上半屏大卡片或推近；只在出现新内容时换，0.3 秒到位轻弹（snap）或 0.45 秒顺滑（glide），到位后 6 秒慢推 2.5%；框和内容都在字幕带以上、避开右侧按钮。autoStage(beats) 按内容在哪自动排框，stageFree(形状) 给出内容能放的区域</p>
+      <p class="meta"><b>组件</b> <code></code></p>
+      <p class="meta"><b>Studio</b> <code>CK88-StageShift</code></p>
+      <p class="meta"><b>参考</b> 2026-11-09 作者给的三条参考片：Eva 风格合集、MotionGit 产品宣传、.motion 开源发布（逐帧：圆角卡缩成圆约 6 帧）· 竖版专属，横版另有一份</p>
+    </div>
+  </article></div></section>
+<section data-layer="讲述层"><h2>讲述层</h2><p>口播抛出一个词、一个对比、一个数、一个悬念时用。</p><div class="grid">
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK05-HoldCard.jpg" alt="CK05 手持卡 · 写实物件" loading="lazy">
+      <video src="previews/CK05-HoldCard.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK05</span><span class="layer">讲述层</span></div>
+      <h3>手持卡 · 写实物件</h3>
+      <p class="when">什么时候用：抛出一个关键词或判断；连续几个词时同一张卡翻面</p>
+      <p class="meta"><b>组件</b> <code>HoldCard</code></p>
+      <p class="meta"><b>Studio</b> <code>CK05-HoldCard</code></p>
+      <p class="meta"><b>参考</b> V08 V12 V15 V17 V20</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK06-FlankCompare.jpg" alt="CK06 两侧对照 · 聚光灯舞台" loading="lazy">
+      <video src="previews/CK06-FlankCompare.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK06</span><span class="layer">讲述层</span></div>
+      <h3>两侧对照 · 聚光灯舞台</h3>
+      <p class="when">什么时候用：“以前…现在…”“A 还是 B”：两张金属卡 + 写实物件，人物圆窗居中</p>
+      <p class="meta"><b>组件</b> <code>SpotlightPair · FlankCompare</code></p>
+      <p class="meta"><b>Studio</b> <code>CK06-FlankCompare</code></p>
+      <p class="meta"><b>参考</b> V01 V05 V06 V13 V15 V22 · 并入 Codex F02</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK06b-ChestPair.jpg" alt="CK06 两侧对照 · 胸前 logo 对" loading="lazy">
+      <video src="previews/CK06b-ChestPair.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK06</span><span class="layer">讲述层</span></div>
+      <h3>两侧对照 · 胸前 logo 对</h3>
+      <p class="when">什么时候用：两个对象并列（4S 店 vs 快修店、普洗 vs 精洗、想要的 vs 得到的）：一左一右两块小玻璃签夹着人，说到第一个出左边、说到第二个出右边，隔一句“选定”——选中的变亮（坏结果变红）、另一块压暗；每块 ≤ 440×200，人物不上移</p>
+      <p class="meta"><b>组件</b> <code>SpotlightPair · FlankCompare</code></p>
+      <p class="meta"><b>Studio</b> <code>CK06b-ChestPair</code></p>
+      <p class="meta"><b>参考</b> 小Lin说 M01 6:21 微软 / MACROHARD、M04 4:55 扩张导向 / 品牌导向、M05 5:07 tsmc / intel · 逐帧 d3/P1–P3 + 频谱 · 2026-11-09 · 竖版变体</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK07-MysterySlots.jpg" alt="CK07 占位揭晓 · 物件剪影" loading="lazy">
+      <video src="previews/CK07-MysterySlots.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK07</span><span class="layer">讲述层</span></div>
+      <h3>占位揭晓 · 物件剪影</h3>
+      <p class="when">什么时候用：“有三种…”“问题出在哪”，先摆问号再逐个翻开</p>
+      <p class="meta"><b>组件</b> <code>MysterySlots</code></p>
+      <p class="meta"><b>Studio</b> <code>CK07-MysterySlots</code></p>
+      <p class="meta"><b>参考</b> V03 V12 V14 V16 V17 V21 V22 · 并入 Codex F19</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK08-BigNumber.jpg" alt="CK08 巨数" loading="lazy">
+      <video src="previews/CK08-BigNumber.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK08</span><span class="layer">讲述层</span></div>
+      <h3>巨数</h3>
+      <p class="when">什么时候用：口播里出现一个要记住的数</p>
+      <p class="meta"><b>组件</b> <code>BigNumber</code></p>
+      <p class="meta"><b>Studio</b> <code>CK08-BigNumber</code></p>
+      <p class="meta"><b>参考</b> V04 V05 V07 V12 V14</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK09-RollCall.jpg" alt="CK09 点名快切" loading="lazy">
+      <video src="previews/CK09-RollCall.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK09</span><span class="layer">讲述层</span></div>
+      <h3>点名快切</h3>
+      <p class="when">什么时候用：一口气点出一串工具名 / 人名</p>
+      <p class="meta"><b>组件</b> <code>RollCall</code></p>
+      <p class="meta"><b>Studio</b> <code>CK09-RollCall</code></p>
+      <p class="meta"><b>参考</b> V02 V13 V15（实测 0.5s 一个）</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK10-GlitchBeat.jpg" alt="CK10 彩条梗" loading="lazy">
+      <video src="previews/CK10-GlitchBeat.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK10</span><span class="layer">讲述层</span></div>
+      <h3>彩条梗</h3>
+      <p class="when">什么时候用：吐槽、反转、“为什么呢”这种节奏点，只占几帧</p>
+      <p class="meta"><b>组件</b> <code>GlitchBeat · ColorBars</code></p>
+      <p class="meta"><b>Studio</b> <code>CK10-GlitchBeat</code></p>
+      <p class="meta"><b>参考</b> V02 V12 V13 V14 V19 V21</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK23-QuoteCard.jpg" alt="CK23 引语卡" loading="lazy">
+      <video src="previews/CK23-QuoteCard.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK23</span><span class="layer">讲述层</span></div>
+      <h3>引语卡</h3>
+      <p class="when">什么时候用：引用某人原话：头像 + 大引号 + 关键词马克笔 + 原句</p>
+      <p class="meta"><b>组件</b> <code>QuoteCard</code></p>
+      <p class="meta"><b>Studio</b> <code>CK23-QuoteCard</code></p>
+      <p class="meta"><b>参考</b> V12 V14 V22</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK24-SideWords.jpg" alt="CK24 两侧大字 + 胸前横带" loading="lazy">
+      <video src="previews/CK24-SideWords.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK24</span><span class="layer">讲述层</span></div>
+      <h3>两侧大字 + 胸前横带</h3>
+      <p class="when">什么时候用：一句话拆成两个大字放头两侧；或一条概念横带压在胸前</p>
+      <p class="meta"><b>组件</b> <code>SideWords</code></p>
+      <p class="meta"><b>Studio</b> <code>CK24-SideWords</code></p>
+      <p class="meta"><b>参考</b> V03 V05 V13 V22</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK25-ToggleBar.jpg" alt="CK25 双选项状态条" loading="lazy">
+      <video src="previews/CK25-ToggleBar.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK25</span><span class="layer">讲述层</span></div>
+      <h3>双选项状态条</h3>
+      <p class="when">什么时候用：“到底是 A 还是 B”来回讨论，滑块在两端之间移动</p>
+      <p class="meta"><b>组件</b> <code>ToggleBar</code></p>
+      <p class="meta"><b>Studio</b> <code>CK25-ToggleBar</code></p>
+      <p class="meta"><b>参考</b> V10</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK37-MarkLine.jpg" alt="CK37 马克笔划重点" loading="lazy">
+      <video src="previews/CK37-MarkLine.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK37</span><span class="layer">讲述层</span></div>
+      <h3>马克笔划重点</h3>
+      <p class="when">什么时候用：念原稿 / 逐字稿 / 聊天记录 / 评论 / 条款 / 新闻原句时，念到哪几个字就刷哪几个字（一段 1–2 处）；行内版 MarkedText 可放进任何组件的文字里</p>
+      <p class="meta"><b>组件</b> <code></code></p>
+      <p class="meta"><b>Studio</b> <code>CK37-MarkLine</code></p>
+      <p class="meta"><b>参考</b> 从 CK11 DocFocus marks 抽出 · 2026-10-11 入库</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK38-PromptBar.jpg" alt="CK38 输入框 / 语音条" loading="lazy">
+      <video src="previews/CK38-PromptBar.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK38</span><span class="layer">讲述层</span></div>
+      <h3>输入框 / 语音条</h3>
+      <p class="when">什么时候用：“我只跟 AI 说了一句…”：输入框逐字打出提示词、按发送、收成一个点再放大成下一场；语音条模式波形跟着人声跳；#指令可变成标签</p>
+      <p class="meta"><b>组件</b> <code></code></p>
+      <p class="meta"><b>Studio</b> <code>CK38-PromptBar</code></p>
+      <p class="meta"><b>参考</b> 参考片 0:04 1:43 2:35 · 《Agent + Remotion》参考片 2026-10-18 入库</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK40-SketchReveal.jpg" alt="CK40 线稿描画上色" loading="lazy">
+      <video src="previews/CK40-SketchReveal.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK40</span><span class="layer">讲述层</span></div>
+      <h3>线稿描画上色</h3>
+      <p class="when">什么时候用：讲“当年那件事”、人物 / 门店出场：铅笔把线稿一块块描出来，再从一点晕开成彩色 / 实拍；也能一笔一笔画简笔画</p>
+      <p class="meta"><b>组件</b> <code></code></p>
+      <p class="meta"><b>Studio</b> <code>CK40-SketchReveal</code></p>
+      <p class="meta"><b>参考</b> 参考片 0:47 1:48 · 《Agent + Remotion》参考片 2026-10-18 入库</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK41-CutoutCollage.jpg" alt="CK41 剪报拼贴" loading="lazy">
+      <video src="previews/CK41-CutoutCollage.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK41</span><span class="layer">讲述层</span></div>
+      <h3>剪报拼贴</h3>
+      <p class="when">什么时候用：人物 + 年份节点（“2018 · 单干”）、门店 + 老板：主图立起，抠像人物带橙色纸边弹入、黑底名牌，年份黄块刷出，底部时间轴节点亮</p>
+      <p class="meta"><b>组件</b> <code></code></p>
+      <p class="meta"><b>Studio</b> <code>CK41-CutoutCollage</code></p>
+      <p class="meta"><b>参考</b> 参考片 0:37 · 《Agent + Remotion》参考片 2026-10-18 入库</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK49-ChestPop.jpg" alt="CK49 胸前花字" loading="lazy">
+      <video src="previews/CK49-ChestPop.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK49</span><span class="layer">讲述层</span></div>
+      <h3>胸前花字</h3>
+      <p class="when">什么时候用：判断、数字、反转那一个词：在胸前砸出大字（描边 + 回弹 + 微倾），不压脸不抢字幕，一句最多一个</p>
+      <p class="meta"><b>组件</b> <code></code></p>
+      <p class="meta"><b>Studio</b> <code>CK49-ChestPop</code></p>
+      <p class="meta"><b>参考</b> 竖版专属 · 2026-10-18</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK49b-ChestTag.jpg" alt="CK49 胸前花字 · 小玻璃签" loading="lazy">
+      <video src="previews/CK49b-ChestTag.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK49</span><span class="layer">讲述层</span></div>
+      <h3>胸前花字 · 小玻璃签</h3>
+      <p class="when">什么时候用：一个词的判断 / 概念 / 标签（投放、5公里、消费升级）：一块 ≤ 500×200 的品牌色玻璃签贴在胸前偏下，0.15 秒从虚到实，可带一个 3D 图标；换签时旧签同一帧消失；人物不上移（作者 2026-11-09 定）。要砸出来、要记住的大字仍用 CK49 胸前花字</p>
+      <p class="meta"><b>组件</b> <code></code></p>
+      <p class="meta"><b>Studio</b> <code>CK49b-ChestTag</code></p>
+      <p class="meta"><b>参考</b> 小Lin说 M03 0:17 私募信贷、M06 0:28 消费升级、M07 1:47 性价比优势 · 逐帧 d3/C1–C3 + 频谱 · 2026-11-09 · 竖版变体</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK52d-PhotoNameplate.jpg" alt="CK52 字幕动效 · 人名条带照片" loading="lazy">
+      <video src="previews/CK52d-PhotoNameplate.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK52</span><span class="layer">讲述层</span></div>
+      <h3>字幕动效 · 人名条带照片</h3>
+      <p class="when">什么时候用：介绍说话的人自己、门店老板 / 技师 / 合作方，或者引用某人的话之前：胸前一块深色名牌（大名字 + 一行身份），右边一张这个人的小照片冒出上沿；0.2 秒从下往上浮进来，照片晚 0.08 秒冒出；500×176，按胸前小签规则人物不上移</p>
+      <p class="meta"><b>组件</b> <code></code></p>
+      <p class="meta"><b>Studio</b> <code>CK52d-PhotoNameplate</code></p>
+      <p class="meta"><b>参考</b> 小Lin说 M04 1:02、M09 5:28 · 逐帧 b2/N1 N2 fN · 2026-11-09 · 竖版变体</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK56-ChatBubbles.jpg" alt="CK56 对话气泡" loading="lazy">
+      <video src="previews/CK56-ChatBubbles.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK56</span><span class="layer">讲述层</span></div>
+      <h3>对话气泡</h3>
+      <p class="when">什么时候用：复述一段对话（客户问 / 我答、评论区问答、私信重演）：头像左右交替，气泡先弹框再逐字打出，超出屏幕整列上推；真实对话要有出处，不编</p>
+      <p class="meta"><b>组件</b> <code></code></p>
+      <p class="meta"><b>Studio</b> <code>CK56-ChatBubbles</code></p>
+      <p class="meta"><b>参考</b> 参考片第二批 07 第五种 / 09 三角式 / 04 交替头像 · 2026-10-20 · 竖版专属</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK83-SlotCard.jpg" alt="CK83 竖排清单卡" loading="lazy">
+      <video src="previews/CK83-SlotCard.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK83</span><span class="layer">讲述层</span></div>
+      <h3>竖排清单卡</h3>
+      <p class="when">什么时候用：“三大关键”“开店三个坑”“选机油看三点”——一个要讲很久、中间会岔出去的清单：空卡落下、槽每 2 帧掉一个，讲到哪个翻哪个（好的金底、坑红底）；人物说话时缩成胸前左边一列小签；回到卡时（人物 0.45 秒缩成头像）下一个先亮、卡带一点 3D 斜，人物头像压在卡右上角</p>
+      <p class="meta"><b>组件</b> <code></code></p>
+      <p class="meta"><b>Studio</b> <code>CK83-SlotCard</code></p>
+      <p class="meta"><b>参考</b> 小Lin说 M05“三大关键”、M08“核心问题”、M10“为什么开源” · 逐帧 d2/S1–S3 + 频谱 · 2026-11-09 · 竖版专属</p>
+    </div>
+  </article></div></section>
+<section data-layer="证据层"><h2>证据层</h2><p>拿出原文、表格、图表、榜单时用。</p><div class="grid">
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK11-DocFocus.jpg" alt="CK11 文档聚焦 · 原文 + 中文解读" loading="lazy">
+      <video src="previews/CK11-DocFocus.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK11</span><span class="layer">证据层</span></div>
+      <h3>文档聚焦 · 原文 + 中文解读</h3>
+      <p class="when">什么时候用：拿出原文、稿子、截图；推到某一段，划重点 / 改稿 / 批注</p>
+      <p class="meta"><b>组件</b> <code>DocFocus</code></p>
+      <p class="meta"><b>Studio</b> <code>CK11-DocFocus</code></p>
+      <p class="meta"><b>参考</b> V02 V05 V07 V11 V13 V15 · 并入 Codex F07</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK12-TiltTable.jpg" alt="CK12 倾斜表格" loading="lazy">
+      <video src="previews/CK12-TiltTable.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK12</span><span class="layer">证据层</span></div>
+      <h3>倾斜表格</h3>
+      <p class="when">什么时候用：几项东西按几个维度比；逐行讲、整列强调</p>
+      <p class="meta"><b>组件</b> <code>TiltTable</code></p>
+      <p class="meta"><b>Studio</b> <code>CK12-TiltTable</code></p>
+      <p class="meta"><b>参考</b> V05 V06 V07 V11 V15</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK13-ChartCard.jpg" alt="CK13 图表卡" loading="lazy">
+      <video src="previews/CK13-ChartCard.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK13</span><span class="layer">证据层</span></div>
+      <h3>图表卡</h3>
+      <p class="when">什么时候用：有一组数要比大小 / 看趋势；聚焦一根柱子、拉倍数线</p>
+      <p class="meta"><b>组件</b> <code>BarChart · LineChart</code></p>
+      <p class="meta"><b>Studio</b> <code>CK13-ChartCard</code></p>
+      <p class="meta"><b>参考</b> V01 V03 V05 V21 V22</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK14-RankBoard.jpg" alt="CK14 排行榜" loading="lazy">
+      <video src="previews/CK14-RankBoard.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK14</span><span class="layer">证据层</span></div>
+      <h3>排行榜</h3>
+      <p class="when">什么时候用：“谁排第一”；前几名先藏起来，一名一名揭晓</p>
+      <p class="meta"><b>组件</b> <code>RankBoard</code></p>
+      <p class="meta"><b>Studio</b> <code>CK14-RankBoard</code></p>
+      <p class="meta"><b>参考</b> V16</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK26-SourceCard.jpg" alt="CK26 截图证据卡" loading="lazy">
+      <video src="previews/CK26-SourceCard.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK26</span><span class="layer">证据层</span></div>
+      <h3>截图证据卡</h3>
+      <p class="when">什么时候用：拿出新闻 / 推文 / 网页截图：推近、红框、数字卡、译文或批注条</p>
+      <p class="meta"><b>组件</b> <code>SourceCard</code></p>
+      <p class="meta"><b>Studio</b> <code>CK26-SourceCard</code></p>
+      <p class="meta"><b>参考</b> V07 V11 V13 V14 V15</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK27-DeviceFrame.jpg" alt="CK27 设备框 · 写实电脑" loading="lazy">
+      <video src="previews/CK27-DeviceFrame.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK27</span><span class="layer">证据层</span></div>
+      <h3>设备框 · 写实电脑</h3>
+      <p class="when">什么时候用：录屏贴在写实电脑屏幕上，再从屏幕里展开成大画面（手机版 DeviceFrame 仍可用）</p>
+      <p class="meta"><b>组件</b> <code>DeviceShow（写实电脑）· DeviceFrame（手机）</code></p>
+      <p class="meta"><b>Studio</b> <code>CK27-DeviceFrame</code></p>
+      <p class="meta"><b>参考</b> V02 V12 V17 · 并入 Codex F21</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK28-RingGauge.jpg" alt="CK28 环形读数" loading="lazy">
+      <video src="previews/CK28-RingGauge.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK28</span><span class="layer">证据层</span></div>
+      <h3>环形读数</h3>
+      <p class="when">什么时候用：一个总量被一段段“扣出来”：预算、时间、份额</p>
+      <p class="meta"><b>组件</b> <code>RingGauge</code></p>
+      <p class="meta"><b>Studio</b> <code>CK28-RingGauge</code></p>
+      <p class="meta"><b>参考</b> V05</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK36-WorksWall.jpg" alt="CK36 作品数据墙" loading="lazy">
+      <video src="previews/CK36-WorksWall.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK36</span><span class="layer">证据层</span></div>
+      <h3>作品数据墙</h3>
+      <p class="when">什么时候用：“跑出了六条过万”“这几条的数据”：一排真实封面立起来、播放数数上去；回访“每条都不一样”时卡片错开、亮出每条讲的事</p>
+      <p class="meta"><b>组件</b> <code></code></p>
+      <p class="meta"><b>Studio</b> <code>CK36-WorksWall</code></p>
+      <p class="meta"><b>参考</b> 《用 AI 做自媒体》2026-10-10 入库</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK45-RankRace.jpg" alt="CK45 柱状赛跑" loading="lazy">
+      <video src="previews/CK45-RankRace.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK45</span><span class="layer">证据层</span></div>
+      <h3>柱状赛跑</h3>
+      <p class="when">什么时候用：名次随时间变：门店月度单量、各渠道贡献此消彼长；期数跳动，条子变长变短、名次平滑换位，焦点项一直黄</p>
+      <p class="meta"><b>组件</b> <code></code></p>
+      <p class="meta"><b>Studio</b> <code>CK45-RankRace</code></p>
+      <p class="meta"><b>参考</b> 参考片 0:19 · 《Agent + Remotion》参考片 2026-10-18 入库</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK46-GeoRoute.jpg" alt="CK46 门店路线" loading="lazy">
+      <video src="previews/CK46-GeoRoute.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK46</span><span class="layer">证据层</span></div>
+      <h3>门店路线</h3>
+      <p class="when">什么时候用：《主播跑门店》出发→到店：地图立起，镜头跟着车沿路线走、走过的路变蓝，到店弹落点卡，再扩出“方圆 X 公里”辐射圈（真实路线要用真实地图截图 + 真实地址描点）</p>
+      <p class="meta"><b>组件</b> <code></code></p>
+      <p class="meta"><b>Studio</b> <code>CK46-GeoRoute</code></p>
+      <p class="meta"><b>参考</b> 参考片 0:25–0:35 · 《Agent + Remotion》参考片 2026-10-18 入库</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK57-CardDeck.jpg" alt="CK57 卡片轮换（菜单式）" loading="lazy">
+      <video src="previews/CK57-CardDeck.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK57</span><span class="layer">证据层</span></div>
+      <h3>卡片轮换（菜单式）</h3>
+      <p class="when">什么时候用：介绍一组项目 / 套餐 / 菜单（保养套餐、门店服务）：底部一张标题卡固定，上面的图卡一张张从后面顶上来，换图同时换名字和一句说明；人物缩到右上圆框</p>
+      <p class="meta"><b>组件</b> <code></code></p>
+      <p class="meta"><b>Studio</b> <code>CK57-CardDeck</code></p>
+      <p class="meta"><b>参考</b> 参考片第二批 12“早餐吃什么” · 2026-10-20 · 竖版专属</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK58-ProductRail.jpg" alt="CK58 产品侧轨" loading="lazy">
+      <video src="previews/CK58-ProductRail.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK58</span><span class="layer">证据层</span></div>
+      <h3>产品侧轨</h3>
+      <p class="when">什么时候用：逐个介绍几样产品 / 配件（机油、滤芯、刹车片、轮胎）：产品图斜着飞进来落定，背后一行超大名字，右侧一列缩略图标出当前第几个；人物放左下圆框</p>
+      <p class="meta"><b>组件</b> <code></code></p>
+      <p class="meta"><b>Studio</b> <code>CK58-ProductRail</code></p>
+      <p class="meta"><b>参考</b> 参考片第二批 12“收音麦 / 云台 / 相机 / 电脑” · 2026-10-20 · 竖版专属</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK59-LensCallout.jpg" alt="CK59 放大镜标注" loading="lazy">
+      <video src="previews/CK59-LensCallout.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK59</span><span class="layer">证据层</span></div>
+      <h3>放大镜标注</h3>
+      <p class="when">什么时候用：指出一张图里的几个部位（刹车片磨损、轮胎纹路、漆面划痕、底盘磕碰）：圆形放大镜依次圈住部位，圈里放大 2 倍，下面写名字 + 一句说明；图要真实拍摄</p>
+      <p class="meta"><b>组件</b> <code></code></p>
+      <p class="meta"><b>Studio</b> <code>CK59-LensCallout</code></p>
+      <p class="meta"><b>参考</b> 参考片第二批 12 手机部位放大镜 · 2026-10-20 · 竖版专属</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK59b-PhotoTags.jpg" alt="CK59 放大镜标注 · 照片人物挂标签" loading="lazy">
+      <video src="previews/CK59b-PhotoTags.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK59</span><span class="layer">证据层</span></div>
+      <h3>放大镜标注 · 照片人物挂标签</h3>
+      <p class="when">什么时候用：一张有人的照片（团队照、客户照、现场照）给里面的人一个个挂签：点 + 引线 + 品牌色玻璃签 0.13 秒从虚到实，签角小标晚 2 帧弹出；照片慢推，人物 0.45 秒缩成左上头像</p>
+      <p class="meta"><b>组件</b> <code></code></p>
+      <p class="meta"><b>Studio</b> <code>CK59b-PhotoTags</code></p>
+      <p class="meta"><b>参考</b> 小Lin说 M08 4:58–5:32、M05 5:18 · 逐帧 b2/P1 P2 fP · 2026-11-09 · 竖版变体</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK82-GrowTable.jpg" alt="CK82 累积对比表" loading="lazy">
+      <video src="previews/CK82-GrowTable.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK82</span><span class="layer">证据层</span></div>
+      <h3>累积对比表</h3>
+      <p class="when">什么时候用：几种渠道 / 门店 / 方案比价格、比服务、比质保（4S 店 / 快修店 / 自己买），要隔一段回来补一行：人物缩成头像、整表斜着在后面淡进来、讲一种加一行，格子先是“？”说到哪翻哪，最关键那格亮黄 + 叮；平时缩成胸前一条只露当前行（人物配 liftShots 上移）</p>
+      <p class="meta"><b>组件</b> <code></code></p>
+      <p class="meta"><b>Studio</b> <code>CK82-GrowTable</code></p>
+      <p class="meta"><b>参考</b> 小Lin说·免税 M13 0:24–6:16 · 逐帧 d2/T1–T3 + 频谱 · 2026-11-09 · 竖版专属</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK84-FloatCard.jpg" alt="CK84 3D 浮卡" loading="lazy">
+      <video src="previews/CK84-FloatCard.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK84</span><span class="layer">证据层</span></div>
+      <h3>3D 浮卡</h3>
+      <p class="when">什么时候用：营业额 / 单量走势、价格对比、后台截图、检测报告——拿出证据并让观众看清一个数：人物 0.45 秒缩成远角圆头像，浅色卡斜放在暗底上（进来 0.3 秒转斜），图表先出空坐标轴、柱子从左到右长出来（或折线从左往右画），点亮一个数：浅色横带 + 大数字滚出来 + 叮；批注签竖线指过去；换状态 0.5 秒平滑转到另一个角度 / 正放缩小（头像跟着卡角滑，点亮一起淡掉；作者 11-09 看样片要求不硬切），卡掉出画面退场。柱子 ≤ 6 根，字都是得意黑 64 以上</p>
+      <p class="meta"><b>组件</b> <code></code></p>
+      <p class="meta"><b>Studio</b> <code>CK84-FloatCard</code></p>
+      <p class="meta"><b>参考</b> 小Lin说 M04 0:06–0:18 / 2:20、M06 2:19、M09 0:43、M12 0:06 · 逐帧 d3/F1–F5 + 频谱 · 2026-11-09 · 竖版专属</p>
+    </div>
+  </article></div></section>
+<section data-layer="结构层"><h2>结构层</h2><p>讲清楚一个东西怎么组成、怎么运转时用；同一张图可以反复回访。</p><div class="grid">
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK15-LayerStack.jpg" alt="CK15 分层架构" loading="lazy">
+      <video src="previews/CK15-LayerStack.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK15</span><span class="layer">结构层</span></div>
+      <h3>分层架构</h3>
+      <p class="when">什么时候用：“拆成几层”“底层是…上层是…”；讲到哪层抬起哪层</p>
+      <p class="meta"><b>组件</b> <code>LayerStack</code></p>
+      <p class="meta"><b>Studio</b> <code>CK15-LayerStack</code></p>
+      <p class="meta"><b>参考</b> V13 V17</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK16-FlowChain.jpg" alt="CK16 链路图" loading="lazy">
+      <video src="previews/CK16-FlowChain.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK16</span><span class="layer">结构层</span></div>
+      <h3>链路图</h3>
+      <p class="when">什么时候用：“先…再…最后…”的流程；某一环出问题可绕旁路</p>
+      <p class="meta"><b>组件</b> <code>FlowChain</code></p>
+      <p class="meta"><b>Studio</b> <code>CK16-FlowChain</code></p>
+      <p class="meta"><b>参考</b> V04 V05 V06 V09 V18 V20</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK17-Flywheel.jpg" alt="CK17 飞轮" loading="lazy">
+      <video src="previews/CK17-Flywheel.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK17</span><span class="layer">结构层</span></div>
+      <h3>飞轮</h3>
+      <p class="when">什么时候用：“越…越…”的循环；越讲转得越快</p>
+      <p class="meta"><b>组件</b> <code>Flywheel</code></p>
+      <p class="meta"><b>Studio</b> <code>CK17-Flywheel</code></p>
+      <p class="meta"><b>参考</b> V08 V15</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK18-CardMatrix.jpg" alt="CK18 卡片矩阵" loading="lazy">
+      <video src="previews/CK18-CardMatrix.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK18</span><span class="layer">结构层</span></div>
+      <h3>卡片矩阵</h3>
+      <p class="when">什么时候用：“混在一起分不清 → 分门别类”；一堆东西点亮、打乱、归队</p>
+      <p class="meta"><b>组件</b> <code>CardMatrix</code></p>
+      <p class="meta"><b>Studio</b> <code>CK18-CardMatrix</code></p>
+      <p class="meta"><b>参考</b> V19 V22</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK19-UnitGrid.jpg" alt="CK19 方格单位图" loading="lazy">
+      <video src="previews/CK19-UnitGrid.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK19</span><span class="layer">结构层</span></div>
+      <h3>方格单位图</h3>
+      <p class="when">什么时候用：可数的量：拆成多少块、占多少份</p>
+      <p class="meta"><b>组件</b> <code>UnitGrid</code></p>
+      <p class="meta"><b>Studio</b> <code>CK19-UnitGrid</code></p>
+      <p class="meta"><b>参考</b> V13 V22</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK19b-DotField.jpg" alt="CK19 方格单位图 · 点阵巨数" loading="lazy">
+      <video src="previews/CK19b-DotField.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK19</span><span class="layer">结构层</span></div>
+      <h3>方格单位图 · 点阵巨数</h3>
+      <p class="when">什么时候用：一个很大的数（5 公里里几千户、一年 365 天、几百个会员）要有量感：满屏小圆点 0.8 秒从上往下铺开，中间一个数字框（小标题 + 大数字）0.2 秒从虚到实；讲到其中一部分时那部分点从中间往外（或从头往后）亮起来；人物 0.45 秒缩成右上头像</p>
+      <p class="meta"><b>组件</b> <code>UnitGrid</code></p>
+      <p class="meta"><b>Studio</b> <code>CK19b-DotField</code></p>
+      <p class="meta"><b>参考</b> 小Lin说 M08 6:21、M11 1:52–2:11、M12 3:14 · 逐帧 b2/D1–D3 fD · 2026-11-09 · 竖版变体</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK29-ColumnMatrix.jpg" alt="CK29 列 × 层矩阵" loading="lazy">
+      <video src="previews/CK29-ColumnMatrix.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK29</span><span class="layer">结构层</span></div>
+      <h3>列 × 层矩阵</h3>
+      <p class="when">什么时候用：几个主体 × 几层，叠投资管道 / 合作细线；全片母图</p>
+      <p class="meta"><b>组件</b> <code>ColumnMatrix</code></p>
+      <p class="meta"><b>Studio</b> <code>CK29-ColumnMatrix</code></p>
+      <p class="meta"><b>参考</b> V13</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK30-FlowList.jpg" alt="CK30 流向列表" loading="lazy">
+      <video src="previews/CK30-FlowList.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK30</span><span class="layer">结构层</span></div>
+      <h3>流向列表</h3>
+      <p class="when">什么时候用：“谁 → 去了哪”，右端先剪影再揭晓</p>
+      <p class="meta"><b>组件</b> <code>FlowList</code></p>
+      <p class="meta"><b>Studio</b> <code>CK30-FlowList</code></p>
+      <p class="meta"><b>参考</b> V14</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK31-Quadrant.jpg" alt="CK31 象限图" loading="lazy">
+      <video src="previews/CK31-Quadrant.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK31</span><span class="layer">结构层</span></div>
+      <h3>象限图</h3>
+      <p class="when">什么时候用：几种做法放进两条轴，推近到要讲的那一个</p>
+      <p class="meta"><b>组件</b> <code>Quadrant</code></p>
+      <p class="meta"><b>Studio</b> <code>CK31-Quadrant</code></p>
+      <p class="meta"><b>参考</b> V17</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK35-MediaWall.jpg" alt="CK35 媒体墙走廊" loading="lazy">
+      <video src="previews/CK35-MediaWall.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK35</span><span class="layer">结构层</span></div>
+      <h3>媒体墙走廊</h3>
+      <p class="when">什么时候用：“这期用到的东西”“我试过这些”：镜头穿过一墙截图，停一张亮一张，最后落到显示器</p>
+      <p class="meta"><b>组件</b> <code>MediaWall</code></p>
+      <p class="meta"><b>Studio</b> <code>CK35-MediaWall</code></p>
+      <p class="meta"><b>参考</b> V02 V13 · 并入 Codex F24</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK39-StoryLine.jpg" alt="CK39 故事线穿行" loading="lazy">
+      <video src="previews/CK39-StoryLine.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK39</span><span class="layer">结构层</span></div>
+      <h3>故事线穿行</h3>
+      <p class="when">什么时候用：一站一站讲：创业故事的几个节点、跑过的几家门店、本期目录。卡片挂在一条曲线上，镜头沿线飞，推进卡片铺满全屏讲完再拉出来</p>
+      <p class="meta"><b>组件</b> <code></code></p>
+      <p class="meta"><b>Studio</b> <code>CK39-StoryLine</code></p>
+      <p class="meta"><b>参考</b> 参考片 0:35 1:06 · 《Agent + Remotion》参考片 2026-10-18 入库</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK42-CollectInto.jpg" alt="CK42 物件飞进容器" loading="lazy">
+      <video src="previews/CK42-CollectInto.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK42</span><span class="layer">结构层</span></div>
+      <h3>物件飞进容器</h3>
+      <p class="when">什么时候用：“资料全放一个地方”“这些活全交给我们”：东西在容器上方排成弧、虚线指向容器口，讲到收进去时依次飞进去，容器每吃一件弹一下</p>
+      <p class="meta"><b>组件</b> <code></code></p>
+      <p class="meta"><b>Studio</b> <code>CK42-CollectInto</code></p>
+      <p class="meta"><b>参考</b> 参考片 1:14 · 《Agent + Remotion》参考片 2026-10-18 入库</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK54-TagLayout.jpg" alt="CK54 词签 / 物件排法" loading="lazy">
+      <video src="previews/CK54-TagLayout.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK54</span><span class="layer">结构层</span></div>
+      <h3>词签 / 物件排法</h3>
+      <p class="when">什么时候用：口播在列举并列的 2–4 样东西（三种服务、三样配件、三个原因）：左侧词签列 / 斜阶梯图卡 / 上卡下人 / 身上交错 / 物件横排 / 胸前托盘 / 圆图标列 / 三角式；每项跟着口播逐个出（ats），配 3D 图标（obj）或图片（img），只放名字不放解释句；每种排法配好人物位置（见文件头注释）</p>
+      <p class="meta"><b>组件</b> <code></code></p>
+      <p class="meta"><b>Studio</b> <code>CK54-TagLayout</code></p>
+      <p class="meta"><b>参考</b> 参考片第二批 08（8 种画中画 + 词签）/ 04（物件卡 8 种进入）/ 09（三角式、三段式）· 2026-10-20 · 竖版专属</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK54b-CloseupStrips.jpg" alt="CK54 词签 / 物件排法 · 局部特写条" loading="lazy">
+      <video src="previews/CK54b-CloseupStrips.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK54</span><span class="layer">结构层</span></div>
+      <h3>词签 / 物件排法 · 局部特写条</h3>
+      <p class="when">什么时候用：并列几样东西要看细节（普洗 / 精洗 / 投放，轮毂 / 漆面 / 玻璃）：人物 0.45 秒往下让，头顶一条条横的特写图从顶上滑下来、旧的往下挪，条右边一个大字签</p>
+      <p class="meta"><b>组件</b> <code></code></p>
+      <p class="meta"><b>Studio</b> <code>CK54b-CloseupStrips</code></p>
+      <p class="meta"><b>参考</b> 竖版字幕参考 S01 8.0–9.5 · 逐帧 b2/fS1b · 2026-11-09 · 竖版变体</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK54c-CardTrio.jpg" alt="CK54 词签 / 物件排法 · 竖卡三连" loading="lazy">
+      <video src="previews/CK54c-CardTrio.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK54</span><span class="layer">结构层</span></div>
+      <h3>词签 / 物件排法 · 竖卡三连</h3>
+      <p class="when">什么时候用：并列 2–3 样东西、每样有张图（三种服务、三类车）：胸前偏下一张张竖卡从下面弹上来（带斜、略过头回落），卡头色带写名字；卡高 360，人物配 liftShots 上移</p>
+      <p class="meta"><b>组件</b> <code></code></p>
+      <p class="meta"><b>Studio</b> <code>CK54c-CardTrio</code></p>
+      <p class="meta"><b>参考</b> 竖版字幕参考 S01 12.4–13.9 · 逐帧 b2/fS1c · 2026-11-09 · 竖版变体</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK54d-CityStrips.jpg" alt="CK54 词签 / 物件排法 · 城市竖条" loading="lazy">
+      <video src="previews/CK54d-CityStrips.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK54</span><span class="layer">结构层</span></div>
+      <h3>词签 / 物件排法 · 城市竖条</h3>
+      <p class="when">什么时候用：并列几个地方 / 场景（门店 / 小区 / 前台，几个城市）：整屏竖着切成几条，每条一张图 + 竖排大字，新的一条 0.3 秒从右边挤进来、其他条变窄；人物 0.45 秒缩成左下小窗</p>
+      <p class="meta"><b>组件</b> <code></code></p>
+      <p class="meta"><b>Studio</b> <code>CK54d-CityStrips</code></p>
+      <p class="meta"><b>参考</b> 竖版字幕参考 S01 0.4–1.9 · 逐帧 b2/fS1a · 2026-11-09 · 竖版变体</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK55-StripReveal.jpg" alt="CK55 三条带点亮" loading="lazy">
+      <video src="previews/CK55-StripReveal.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK55</span><span class="layer">结构层</span></div>
+      <h3>三条带点亮</h3>
+      <p class="when">什么时候用：列举 2–4 个有画面的东西，要讲到哪个亮哪个：h 横条（一起滑进来全灰，说到哪条哪条变彩色 + 大字落下）/ v 竖条（编号 01 02 03 依次翻出，底下写名字）；画面用真实素材</p>
+      <p class="meta"><b>组件</b> <code></code></p>
+      <p class="meta"><b>Studio</b> <code>CK55-StripReveal</code></p>
+      <p class="meta"><b>参考</b> 参考片第二批 04（火锅 / 烧烤 / 龙虾 黑白转彩色）/ 09（三段式）· 2026-10-20 · 竖版专属</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK81-MotherMap.jpg" alt="CK81 竖向母图" loading="lazy">
+      <video src="previews/CK81-MotherMap.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK81</span><span class="layer">结构层</span></div>
+      <h3>竖向母图</h3>
+      <p class="when">什么时候用：讲“钱 / 客 / 货怎么流”“谁欠谁”“一条链断在哪”，而且要讲好几分钟、中间插别的画面再回来：节点用通道连着、箭头一直在流；每次回来是上次的样子，只改一处（加节点、换流向、翻牌换名、贴注释签、聚焦压暗）；进出 0.45 秒过渡（淡入稍放大 / 人物放大盖过来），人物缩成头像</p>
+      <p class="meta"><b>组件</b> <code></code></p>
+      <p class="meta"><b>Studio</b> <code>CK81-MotherMap</code></p>
+      <p class="meta"><b>参考</b> 小Lin说·私募信贷 M03 0:36–5:49（回访 10 余次）· 逐帧 d2/G1 G2 · 2026-11-09 · 竖版专属</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK86-CrowdGather.jpg" alt="CK86 人群汇聚" loading="lazy">
+      <video src="previews/CK86-CrowdGather.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK86</span><span class="layer">结构层</span></div>
+      <h3>人群汇聚</h3>
+      <p class="when">什么时候用：“一个人 / 一家店 ↔ 一大群人”（5 公里里的人、老客户、会员、口碑）：人物 0.45 秒缩成中间的圆头像，上下两片小人头像轻轻漂；两侧挂标签 + 数字（可滚）；光束从人群射进来（in）或从中间射出去（out），光束上一个词；tint 把人群从中间往外染红（坏口碑）/ 染金（会员）</p>
+      <p class="meta"><b>组件</b> <code></code></p>
+      <p class="meta"><b>Studio</b> <code>CK86-CrowdGather</code></p>
+      <p class="meta"><b>参考</b> 小Lin说 M08 1:31–1:43、3:39 · 逐帧 b2/G1 G2 fG + 频谱 · 2026-11-09 · 竖版专属</p>
+    </div>
+  </article></div></section>
+<section data-layer="实操层"><h2>实操层</h2><p>演示操作过程和产出时用。</p><div class="grid">
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK20-ScreenFocus.jpg" alt="CK20 录屏聚焦" loading="lazy">
+      <video src="previews/CK20-ScreenFocus.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK20</span><span class="layer">实操层</span></div>
+      <h3>录屏聚焦</h3>
+      <p class="when">什么时候用：演示操作：推到要看的那一块，标步骤，必要时冻结；最后前后对比</p>
+      <p class="meta"><b>组件</b> <code>ScreenFocus · ResultSplit</code></p>
+      <p class="meta"><b>Studio</b> <code>CK20-ScreenFocus</code></p>
+      <p class="meta"><b>参考</b> V02 V07 V09 V12 V23（反面）</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK21-PaperStack.jpg" alt="CK21 稿纸堆" loading="lazy">
+      <video src="previews/CK21-PaperStack.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK21</span><span class="layer">实操层</span></div>
+      <h3>稿纸堆</h3>
+      <p class="when">什么时候用：“越加越多”“十几页”“改了 N 稿”</p>
+      <p class="meta"><b>组件</b> <code>PaperStack</code></p>
+      <p class="meta"><b>Studio</b> <code>CK21-PaperStack</code></p>
+      <p class="meta"><b>参考</b> V14 V22</p>
+    </div>
+  </article>
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK43-PileUp.jpg" alt="CK43 物件雨堆积" loading="lazy">
+      <video src="previews/CK43-PileUp.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK43</span><span class="layer">实操层</span></div>
+      <h3>物件雨堆积</h3>
+      <p class="when">什么时候用：“越堆越多”“每天这么多事”：物件从上方掉下来碰撞、滚动、堆成一堆（固定种子预算物理，逐帧确定）</p>
+      <p class="meta"><b>组件</b> <code></code></p>
+      <p class="meta"><b>Studio</b> <code>CK43-PileUp</code></p>
+      <p class="meta"><b>参考</b> 参考片 1:35 · 《Agent + Remotion》参考片 2026-10-18 入库</p>
+    </div>
+  </article></div></section>
+<section data-layer="插入层"><h2>插入层</h2><p>原片放到一半停下来插一句。</p><div class="grid">
+  <article class="card">
+    <div class="media">
+      <img src="thumbs/CK22-PauseInsert.jpg" alt="CK22 暂停插评" loading="lazy">
+      <video src="previews/CK22-PauseInsert.mp4" muted loop playsinline preload="none"></video><span class="play">悬停播放</span>
+    </div>
+    <div class="body">
+      <div class="row"><span class="code">CK22</span><span class="layer">插入层</span></div>
+      <h3>暂停插评</h3>
+      <p class="when">什么时候用：原片放到一半停下插一句点评，再接着放</p>
+      <p class="meta"><b>组件</b> <code>PauseInsert</code></p>
+      <p class="meta"><b>Studio</b> <code>CK22-PauseInsert</code></p>
+      <p class="meta"><b>参考</b> V10 V11 V15</p>
+    </div>
+  </article></div></section>
+</main>
+<footer>
+  缩略图：<code>node scripts/claude-kit-stills.cjs --thumbs</code>　预览视频：<code>node scripts/claude-kit-render.cjs previews</code>　样片：<code>node scripts/claude-kit-render.cjs reel</code>　本页：<code>node scripts/build-claude-kit-catalog.mjs</code><br>
+  演示里的数据：CK13 柱状图、CK14 榜单、CK19 分词来自主播 token 那期的实测截图；标注“示例”的文字和折线是演示用，不是事实。
+</footer>
+<script>
+  document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x === b));
+    document.querySelectorAll('main section').forEach(s => { s.style.display = b.dataset.f === 'all' || s.dataset.layer === b.dataset.f ? '' : 'none'; });
+  }));
+  document.querySelectorAll('.card').forEach(c => {
+    const v = c.querySelector('video'); if (!v) return;
+    c.addEventListener('mouseenter', () => { v.currentTime = 0; v.play().catch(() => {}); });
+    c.addEventListener('mouseleave', () => v.pause());
+  });
+</script>
+</body>
+</html>

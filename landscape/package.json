@@ -1,0 +1,33 @@
+{
+  "name": "koubo-kit-landscape",
+  "private": true,
+  "description": "横版 1920×1080 口播：动效库 + 剪辑表出片",
+  "scripts": {
+    "dev": "node scripts/remotion-run.cjs studio",
+    "check": "tsc --noEmit",
+    "film": "node scripts/film.mjs",
+    "compositions": "node scripts/remotion-run.cjs compositions",
+    "render": "node scripts/remotion-run.cjs render",
+    "still": "node scripts/remotion-run.cjs still",
+    "remotion": "node scripts/remotion-run.cjs",
+    "kit:thumbs": "node scripts/claude-kit-stills.cjs --thumbs",
+    "kit:previews": "node scripts/claude-kit-render.cjs previews",
+    "kit:catalog": "node scripts/build-claude-kit-catalog.mjs"
+  },
+  "dependencies": {
+    "@remotion/captions": "4.0.495",
+    "@remotion/cli": "4.0.495",
+    "@remotion/media": "4.0.495",
+    "@remotion/player": "4.0.495",
+    "d3-geo": "3.1.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.495"
+  },
+  "devDependencies": {
+    "@types/d3-geo": "3.1.1",
+    "@types/react": "18.3.31",
+    "@types/react-dom": "18.3.7",
+    "typescript": "5.9.3"
+  }
+}

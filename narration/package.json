@@ -1,0 +1,9 @@
+{
+  "name": "koubo-kit-narration",
+  "private": true,
+  "description": "人不出镜的配音片：一份片表出横版和竖版。动效库、依赖借用 ../landscape，本目录不用 npm install（npm run film -- setup 建联接）。",
+  "scripts": {
+    "film": "node scripts/film.mjs",
+    "check": "tsc --noEmit"
+  }
+}

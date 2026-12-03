@@ -1,0 +1,383 @@
+{
+ "说明": "Claude 在作者公开片子里的真实选择：marks = 这一行标的重点词和用的版式；proof = 讲到这一句放了哪段真成品。回合卡按句子相似度挑例题。",
+ "at": "2026-11-14",
+ "films": [
+  "codex-machine-gun",
+  "codex-half-year",
+  "ai-3632-finish",
+  "ai-3630-finish"
+ ],
+ "marks": [
+  {
+   "film": "codex-machine-gun",
+   "line": 5,
+   "text": "你可以做什么事情",
+   "key": "做什么事情",
+   "layout": "punct",
+   "with": "你可以"
+  },
+  {
+   "film": "codex-machine-gun",
+   "line": 11,
+   "text": "还有文案脚本视频的所有的事情",
+   "key": "所有的事情",
+   "layout": "gather"
+  },
+  {
+   "film": "codex-machine-gun",
+   "line": 20,
+   "text": "我们以前想都不敢想",
+   "key": "想都不敢想",
+   "layout": "echo",
+   "with": "我们以前"
+  },
+  {
+   "film": "codex-machine-gun",
+   "line": 23,
+   "text": "都给你综合了",
+   "key": "都给你综合了",
+   "layout": "stackCollapse",
+   "with": "把电脑文字方面的技能"
+  },
+  {
+   "film": "codex-machine-gun",
+   "line": 25,
+   "text": "直接提高到了80分",
+   "key": "80分",
+   "layout": "flipSwap",
+   "with": "不及格"
+  },
+  {
+   "film": "codex-machine-gun",
+   "line": 27,
+   "text": "补齐自己的短板",
+   "key": "短板",
+   "layout": "block",
+   "with": "补齐自己的"
+  },
+  {
+   "film": "codex-machine-gun",
+   "line": 31,
+   "text": "竞争力会越来越差",
+   "key": "越来越差",
+   "layout": "act"
+  },
+  {
+   "film": "codex-half-year",
+   "line": 2,
+   "text": "我也已经用了半年了",
+   "key": "半年",
+   "layout": "echo"
+  },
+  {
+   "film": "codex-half-year",
+   "line": 15,
+   "text": "会更倾向于流量",
+   "key": "流量",
+   "layout": "keyUnder",
+   "with": "会更倾向于"
+  },
+  {
+   "film": "codex-half-year",
+   "line": 26,
+   "text": "大家可以看一下效果",
+   "key": "看一下效果",
+   "layout": "keyThenLine"
+  },
+  {
+   "film": "ai-3632-finish",
+   "line": 1,
+   "text": "这些自动写脚本、自动做视频",
+   "key": "写脚本",
+   "layout": "leadKey",
+   "with": "自动"
+  },
+  {
+   "film": "ai-3632-finish",
+   "line": 3,
+   "text": "都是我自己用AI这几个月沉淀下来的工作流程",
+   "key": "工作流程",
+   "layout": "keyUnder",
+   "with": "这几个月沉淀下来"
+  },
+  {
+   "film": "ai-3632-finish",
+   "line": 6,
+   "text": "甚至是Claude Code，搭建一套自我生长的知识库",
+   "key": "自我生长的知识库",
+   "layout": "stackCollapse",
+   "with": "搭建一套"
+  },
+  {
+   "film": "ai-3632-finish",
+   "line": 9,
+   "text": "把自己像一个品牌一样去经营、去运营",
+   "key": "品牌",
+   "layout": "gather"
+  },
+  {
+   "film": "ai-3632-finish",
+   "line": 12,
+   "text": "我最近正在筹备一个免费的线上公开课",
+   "key": "线上公开课",
+   "layout": "block",
+   "with": "免费的"
+  },
+  {
+   "film": "ai-3632-finish",
+   "line": 14,
+   "text": "可以在评论区扣个666",
+   "key": "666",
+   "layout": "echo",
+   "with": "评论区"
+  },
+  {
+   "film": "ai-3632-finish",
+   "line": 21,
+   "text": "上万条视频",
+   "key": "上万条视频",
+   "layout": "typeGrow",
+   "with": "可以"
+  },
+  {
+   "film": "ai-3630-finish",
+   "line": 3,
+   "text": "已经五个月了",
+   "key": "五个月",
+   "layout": "echo",
+   "with": "用了"
+  },
+  {
+   "film": "ai-3630-finish",
+   "line": 5,
+   "text": "我自己配的一个魔法",
+   "key": "魔法",
+   "layout": "keyUnder",
+   "with": "比较稳定"
+  },
+  {
+   "film": "ai-3630-finish",
+   "line": 9,
+   "text": "一个APP直接可以付款的",
+   "key": "付款",
+   "layout": "block",
+   "with": "直接"
+  },
+  {
+   "film": "ai-3630-finish",
+   "line": 11,
+   "text": "不需要买各种卡",
+   "key": "各种卡",
+   "layout": "stackCollapse",
+   "with": "不需要买"
+  },
+  {
+   "film": "ai-3630-finish",
+   "line": 13,
+   "text": "我们这个是比较简单的",
+   "key": "简单",
+   "layout": "settle",
+   "with": "我们这个比较"
+  },
+  {
+   "film": "ai-3630-finish",
+   "line": 21,
+   "text": "所以呢我使用起来是得心应手",
+   "key": "得心应手",
+   "layout": "keyThenLine"
+  },
+  {
+   "film": "ai-3630-finish",
+   "line": 22,
+   "text": "如果大家想要使用上Codex",
+   "key": "Codex",
+   "layout": "zipperInsert",
+   "with": "一起来交流一下"
+  },
+  {
+   "film": "ai-3630-finish",
+   "line": 30,
+   "text": "自动剪辑视频",
+   "key": "自动剪辑视频",
+   "layout": "flipSwap",
+   "with": "自动做视频"
+  },
+  {
+   "film": "ai-3630-finish",
+   "line": 33,
+   "text": "我会搞一个免费的线上课",
+   "key": "线上课",
+   "layout": "cta"
+  }
+ ],
+ "proof": [
+  {
+   "film": "codex-machine-gun",
+   "line": 6,
+   "text": "你可以自己设计图",
+   "tag": "设计图",
+   "pick": "设计图：ai-design 16 张团购主图排开（品牌已打码）",
+   "note": "你可以自己设计图：ai-design 16 张主图"
+  },
+  {
+   "film": "codex-machine-gun",
+   "line": 7,
+   "text": "你可以自己自动剪视频",
+   "tag": "自动剪视频",
+   "pick": "自动剪视频：vibe-oss 23 段画面同时在播",
+   "note": "vibe-oss 23 段画面"
+  },
+  {
+   "film": "codex-machine-gun",
+   "line": 8,
+   "text": "你可以自己写文案",
+   "tag": "写文案",
+   "pick": "写文案：知识库片“参考结构，写自己的经历”",
+   "note": "知识库片“参考结构，写自己的经历”"
+  },
+  {
+   "film": "codex-machine-gun",
+   "line": 9,
+   "text": "你可以让它帮你操作任何",
+   "tag": "操作电脑",
+   "pick": "操作电脑：vibe-oss 把链接发给 AI，让它自己读、自己装",
+   "note": "vibe-oss 把链接发给 AI，让它自己装"
+  },
+  {
+   "film": "codex-machine-gun",
+   "line": 11,
+   "text": "还有文案脚本视频的所有的事情",
+   "tag": "文案脚本视频",
+   "pick": "所有的事情：另一条片 一组画风样片",
+   "note": "另一条片 画风样片"
+  },
+  {
+   "film": "codex-machine-gun",
+   "line": 12,
+   "text": "它会一一给你所有的内容解决",
+   "tag": "一一解决",
+   "pick": "一一解决：知识库片四步（固定位置 / 存资料 / 拿来干活 / 留反馈）",
+   "note": "知识库片：Codex / Claude 接到同一个知识库"
+  },
+  {
+   "film": "codex-machine-gun",
+   "line": 14,
+   "text": "创作你想要的工作台",
+   "tag": "工作台",
+   "pick": "片场·剪辑工作台主界面（镜头清单 + 预览 + Codex 助手 + 时间轴）",
+   "note": "片场·剪辑工作台主界面"
+  },
+  {
+   "film": "codex-machine-gun",
+   "line": 17,
+   "text": "你给它提需求 你要解决的问题",
+   "tag": "提需求",
+   "pick": "工作台右侧 Codex 助手：在这里提需求",
+   "note": "右侧 Codex 助手"
+  },
+  {
+   "film": "codex-machine-gun",
+   "line": 18,
+   "text": "它会自动地去帮你做分析",
+   "tag": "做分析",
+   "pick": "工作台“补齐镜头”：镜头清单 + 选动效",
+   "note": "镜头清单 + 选动效"
+  },
+  {
+   "film": "codex-machine-gun",
+   "line": 19,
+   "text": "然后做出相应的工作台出来",
+   "tag": "做出工作台",
+   "pick": "片场·剪辑工作台主界面（镜头清单 + 预览 + Codex 助手 + 时间轴）",
+   "note": "主界面下半：时间轴"
+  },
+  {
+   "film": "codex-half-year",
+   "line": 5,
+   "text": "写脚本的skill",
+   "tag": "写脚本的skill",
+   "pick": "知识库片：先读写作卡，再读相关资料",
+   "note": "我全都有整套的：知识库片“先读写作卡”"
+  },
+  {
+   "film": "codex-half-year",
+   "line": 7,
+   "text": "包括复刻爆款",
+   "tag": "复刻爆款",
+   "pick": "知识库片：拆开头，再拆每一段（复刻爆款）",
+   "note": "包括复刻爆款：“拆开头，再拆每一段”"
+  },
+  {
+   "film": "codex-half-year",
+   "line": 8,
+   "text": "还有就是自己从0到1去写一个脚本",
+   "tag": "从0到1写脚本",
+   "pick": "知识库片：参考结构，写自己的经历（从0到1）",
+   "note": "从0到1去写一个脚本：“参考结构，写自己的经历”"
+  },
+  {
+   "film": "codex-half-year",
+   "line": 10,
+   "text": "符合DY整个的平台推流规则的",
+   "tag": "推流规则",
+   "pick": "另一条片：我拆了80多条的爆款，一条条拆（推流规则）",
+   "note": "符合平台推流规则：“我拆了80多条的爆款”"
+  },
+  {
+   "film": "codex-half-year",
+   "line": 30,
+   "text": "怎么去安装 怎么去使用",
+   "tag": "安装使用",
+   "pick": "vibe-oss：把链接发给 AI，让它自己读、自己装",
+   "note": "Codex 怎么去安装、使用：vibe-oss“把链接发给 AI，让它自己装”"
+  },
+  {
+   "film": "codex-half-year",
+   "line": 31,
+   "text": "以及利用我们的Codex做设计",
+   "tag": "做设计",
+   "pick": "ai-design：照片和截图直接拖进 Codex",
+   "note": "利用 Codex 做设计：ai-design 照片拖进 Codex"
+  },
+  {
+   "film": "codex-half-year",
+   "line": 32,
+   "text": "搞知识库",
+   "tag": "搞知识库",
+   "pick": "知识库片：资料放在固定文件夹",
+   "note": "搞知识库：固定文件夹"
+  },
+  {
+   "film": "codex-half-year",
+   "line": 34,
+   "text": "分项目去管理",
+   "tag": "分项目管理",
+   "pick": "知识库片：把同一个位置告诉 Agent",
+   "note": "分项目去管理：同一个位置告诉 Agent"
+  },
+  {
+   "film": "codex-half-year",
+   "line": 24,
+   "text": "就是用到我们自动剪辑视频里面",
+   "tag": "自动剪辑",
+   "pick": "vibe-oss：23 段画面同时在播",
+   "note": "自动剪辑视频：vibe-oss 23 段画面"
+  },
+  {
+   "film": "codex-half-year",
+   "line": 39,
+   "text": "怎么去使用我开源的skill",
+   "tag": "开源skill",
+   "pick": "vibe-oss：github.com/guoxuxin888-lab/vibe-studio 免费开源",
+   "note": "开源的 skill：vibe-studio GitHub"
+  },
+  {
+   "film": "codex-half-year",
+   "line": 17,
+   "text": "横版和竖版的自动化剪辑",
+   "tag": "剪辑项目",
+   "pick": "另一条片：一组画风样片",
+   "note": "自动剪辑视频的项目：另一条片 画风样片"
+  }
+ ]
+}

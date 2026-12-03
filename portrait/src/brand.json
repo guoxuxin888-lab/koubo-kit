@@ -1,0 +1,16 @@
+{
+  "_说明": "品牌颜色（2026-11-28 收进一个文件）：改这里就换掉全片的颜色。默认是作者 VI。颜色只写 6 位 #RRGGBB（组件会在后面拼透明度）。cream 同时是亮色版（theme: light）的舞台底色；stage / stage2 是暗色版舞台。字体在 theme.ts。",
+  "colors": {
+    "cream": "#FFF8EF",
+    "ink": "#141414",
+    "red": "#E11916",
+    "yellow": "#FFC533",
+    "teal": "#1D7F78",
+    "white": "#FFFEF9",
+    "muted": "#7A7166",
+    "khaki": "#B99A72",
+    "lightKhaki": "#E7D6BF"
+  },
+  "stage": "#12100E",
+  "stage2": "#1C1915"
+}

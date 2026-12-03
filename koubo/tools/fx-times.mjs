@@ -1,0 +1,21 @@
+// 打印一条片表的排版句和句内强调时刻（抽帧看效果用）：node tools/fx-times.mjs <slug>
+import fs from 'node:fs';
+import path from 'node:path';
+import {loadCore} from '../src/sheet-cmd.mjs';
+import {projects} from '../src/config.mjs';
+const slug = process.argv[2];
+const app = projects().portrait.app.replace(/\\/g, '/');
+const core = await loadCore(app);
+const dir = path.join(app, 'src/films', slug);
+const caps = JSON.parse(fs.readFileSync(path.join(dir, 'captions.json'), 'utf8'));
+const lines = caps.lines ?? caps;
+const media = JSON.parse(fs.readFileSync(path.join(app, 'public/projects', slug, 'media.json'), 'utf8'));
+const sheet = JSON.parse(fs.readFileSync(path.join(dir, 'film.json'), 'utf8'));
+const {plan} = core.checkSheet(sheet, lines, {dur: media.aroll.dur, closeUp: !!media.face && media.face.h / media.aroll.h >= 0.24});
+const hidden = new Set(plan.fx.flatMap((f) => f.lines));
+const fxT = plan.fx.map((f) => ({t: Math.max(f.at + 0.4, Math.min(f.until - 0.3, f.t2 + 0.7)), l: `${f.layout}${f.auto ? '' : '*'}`}));
+const mkT = plan.marks.filter((m) => !hidden.has(m.line)).map((m) => ({t: Math.min(lines[m.line].to - 0.1, m.at + 0.35), l: `强调:${m.key}`}));
+const pfT = plan.blocks.filter((b) => b.type === "proof").flatMap((b) => b.p.items.map((it, i) => ({t: (i === 0 ? b.t0 : it.at) + 0.9, l: `真画面:${it.tag}`})));
+const all = [...fxT, ...mkT, ...pfT].sort((a, b) => a.t - b.t);
+console.log('TIMES ' + all.map((x) => x.t.toFixed(2)).join(' '));
+console.log('LABELS ' + all.map((x) => x.l.replace(/[\s,:]/g, '')).join(' '));

@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>片场 · 口播答卡</title>
+<style>
+  :root {
+    --bg: #f6f5f2; --panel: #ffffff; --ink: #1f1d1a; --muted: #6f6a63; --line: #e3e0da;
+    --accent: #d8342b; --accent-ink: #ffffff; --soft: #fbeceb; --ok: #2f7d4f; --warn: #b5651d; --code: #f2f0eb;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #161513; --panel: #1f1e1b; --ink: #ece8e1; --muted: #a39d94; --line: #34322e; --accent: #ef5a4f; --accent-ink: #1a0b0a; --soft: #3a1f1c; --ok: #6fc48f; --warn: #e2a25a; --code: #262421; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.6 -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
+  header { padding: 14px 20px; border-bottom: 1px solid var(--line); display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  header h1 { font-size: 18px; margin: 0; }
+  header span { color: var(--muted); font-size: 13px; }
+  .wrap { display: grid; grid-template-columns: 240px 1fr; gap: 0; min-height: calc(100vh - 54px); }
+  aside { border-right: 1px solid var(--line); padding: 14px; }
+  aside h2, main h2 { font-size: 13px; color: var(--muted); font-weight: 600; margin: 0 0 8px; }
+  .film { display: block; width: 100%; text-align: left; padding: 8px 10px; margin-bottom: 6px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); cursor: pointer; font: inherit; }
+  .film small { display: block; color: var(--muted); font-size: 12px; }
+  .film.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+  .film:disabled { opacity: .5; cursor: not-allowed; }
+  main { padding: 16px 22px 40px; max-width: 980px; }
+  .box { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin-bottom: 14px; }
+  details summary { cursor: pointer; font-weight: 600; }
+  pre { white-space: pre-wrap; word-break: break-word; margin: 0; font: 14px/1.7 "Microsoft YaHei", "PingFang SC", monospace; }
+  #card { background: var(--code); border-radius: 8px; padding: 12px 14px; max-height: 52vh; overflow: auto; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+  button.b { font: inherit; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
+  button.b.main { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+  button.b:disabled { opacity: .5; cursor: wait; }
+  textarea { width: 100%; min-height: 70px; font: 14px/1.6 monospace; padding: 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); }
+  #status { color: var(--muted); font-size: 13px; }
+  #note { margin-bottom: 8px; font-size: 14px; }
+  .ok { color: var(--ok); } .warn { color: var(--warn); } .bad { color: var(--accent); }
+  #log { background: var(--code); border-radius: 8px; padding: 10px; max-height: 260px; overflow: auto; font-size: 12px; }
+  #sheet { max-width: 100%; border-radius: 8px; margin-top: 10px; display: none; }
+  video { max-width: 360px; width: 100%; border-radius: 8px; margin-top: 10px; display: none; background: #000; }
+  #toast { position: fixed; right: 18px; bottom: 18px; background: var(--ink); color: var(--bg); padding: 8px 14px; border-radius: 8px; opacity: 0; transition: opacity .2s; }
+  .empty { color: var(--muted); }
+  @media (max-width: 760px) { .wrap { grid-template-columns: 1fr; } aside { border-right: 0; border-bottom: 1px solid var(--line); } main { padding: 14px 16px 40px; } }
+</style>
+</head>
+<body>
+<header><h1>片场 · 口播答卡</h1><span>程序一张张发卡，你（或豆包）照卡回一行 JSON；版式、动画、配乐全由程序定</span></header>
+<div class="wrap">
+  <aside>
+    <h2>片子</h2>
+    <div id="films" class="empty">读取中…</div>
+    <button class="b" id="refresh" style="margin-top:6px">刷新</button>
+    <p class="empty" style="font-size:12px;margin-top:12px">只列有片表的片子（koubo new 建的、或排过保底片的）。灰掉的是别的 Agent 正在做的。</p>
+  </aside>
+  <main>
+    <details class="box" id="first">
+      <summary>第一次用：先把这段答卡规矩发给豆包（一次就行）</summary>
+      <pre id="rules" style="margin-top:10px"></pre>
+      <div class="row"><button class="b" id="copyRules">复制答卡规矩</button><span class="empty">发过去，它回“好”以后再贴卡。也可以存成豆包的智能体设定。</span></div>
+    </details>
+    <div class="box">
+      <div id="status">先在左边选一条片子。</div>
+      <div id="note"></div>
+      <pre id="card" class="empty">（还没有卡）</pre>
+      <div class="row">
+        <button class="b main" id="copy" disabled>复制卡片（贴给豆包）</button>
+        <button class="b" id="suggest" disabled>用程序建议</button>
+      </div>
+      <h2 style="margin-top:14px">把豆包回的那一行贴在这里</h2>
+      <textarea id="answer" placeholder='比如 {"25": "80分"}；多写了解释也没关系，程序会自己找 { } 里的那一段'></textarea>
+      <div class="row">
+        <button class="b main" id="send" disabled>交答案</button>
+        <button class="b" id="preview" disabled>看片表现在排成什么样</button>
+        <button class="b" id="restart" disabled>从保底片重来</button>
+      </div>
+    </div>
+    <div class="box" id="finish" style="display:none">
+      <h2>全部答完：检查、出片</h2>
+      <div class="row">
+        <button class="b main" id="check">① 检查（约 2–3 分钟）</button>
+        <button class="b" id="render">② 渲染出片 + 母带（几分钟到十几分钟）</button>
+      </div>
+      <pre id="log" style="margin-top:10px;display:none"></pre>
+      <img id="sheet" alt="检查拼图">
+      <video id="film" controls></video>
+    </div>
+  </main>
+</div>
+<div id="toast"></div>
+<script>
+const $ = (id) => document.getElementById(id);
+let slug = null;
+let busy = false;
+const api = async (url, body) => {
+  const r = await fetch(url, body ? {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)} : {});
+  const j = await r.json().catch(() => ({error: '服务没有回应'}));
+  if (!r.ok || j.error) throw new Error(j.error || r.statusText);
+  return j;
+};
+const toast = (t) => { const e = $('toast'); e.textContent = t; e.style.opacity = 1; setTimeout(() => (e.style.opacity = 0), 1600); };
+// 先用剪贴板接口；被浏览器拒了（页面不在前台、没给权限）就退回老办法：临时文本框选中再复制
+const copyOld = (t) => {
+  const ta = document.createElement('textarea');
+  ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch {}
+  ta.remove();
+  return ok;
+};
+const copy = async (t) => {
+  try { await navigator.clipboard.writeText(t); toast('复制好了，去豆包里粘贴'); return; } catch {}
+  toast(copyOld(t) ? '复制好了，去豆包里粘贴' : '复制失败：手动选中卡片文字复制');
+};
+const setBusy = (b) => { busy = b; for (const id of ['copy', 'suggest', 'send', 'preview', 'restart']) $(id).disabled = b || !slug; };
+
+const phaseName = {rough: '粗剪', recheck: '剪后复查', typo: '改错字', main: '标重点 / 选画面 / 比喻', improve: '补一处', done: '答完了'};
+const loadFilms = async () => {
+  const j = await api('/api/films');
+  $('rules').textContent = j.rules;
+  const box = $('films');
+  box.innerHTML = '';
+  box.classList.remove('empty');
+  if (!j.films.length) { box.textContent = '还没有片子：把原片（MOV / MP4）拖到 koubo 文件夹里的 start-cut.bat 上。'; box.classList.add('empty'); return; }
+  for (const f of j.films) {
+    const b = document.createElement('button');
+    b.className = 'film' + (f.slug === slug ? ' on' : '');
+    b.disabled = !!f.locked || !f.ready;
+    const st = f.locked ? `${f.locked} 正在做` : !f.ready ? '粗剪产物不全' : f.phase ? `${phaseName[f.phase] || f.phase}${f.phase !== 'done' ? `（第 ${f.done + 1} 张）` : ''}` : f.rough ? '还没剪：从粗剪卡开始' : '还没开始';
+    b.innerHTML = `${f.slug}<small>${st}</small>`;
+    b.onclick = () => pick(f.slug);
+    box.appendChild(b);
+  }
+};
+
+const show = (r) => {
+  let text = r.text || '';
+  let note = '';
+  const first = text.split('\n')[0];
+  // 开头几行“✓ …”（收到、剪好了）都放进提示，卡从后面那一行开始
+  if (/^✓/.test(first)) {
+    const lines = text.split('\n');
+    let k = 0;
+    while (k < lines.length && /^✓/.test(lines[k])) k++;
+    note = lines.slice(0, k).map((l) => `<span class="ok">${l}</span>`).join('<br>');
+    text = lines.slice(k).join('\n').replace(/^\n+/, '');
+  }
+  if (/上次的回答不行/.test(text)) note += ` <span class="bad">上次的回答没过，原因写在卡上，照着改了再交</span>`;
+  $('note').innerHTML = note;
+  $('card').textContent = text;
+  $('card').scrollTop = 0; // 换卡回到顶上：被打回的原因写在卡的第一行
+  $('card').classList.remove('empty');
+  $('answer').value = '';
+  $('finish').style.display = r.done ? 'block' : 'none';
+  $('copy').textContent = r.done ? '复制结果' : '复制卡片（贴给豆包）';
+  refreshStatus();
+};
+const refreshStatus = async () => {
+  if (!slug) return;
+  try { const s = await api('/api/status?slug=' + slug); $('status').textContent = `${slug} · ` + s.text.split('\n').slice(0, 2).join(' · '); } catch {}
+  loadFilms();
+};
+const run = async (fn) => {
+  if (busy) return;
+  setBusy(true);
+  try { await fn(); } catch (e) { $('note').innerHTML = `<span class="bad">出错了：${e.message}</span>`; } finally { setBusy(false); }
+};
+const pick = (s) => run(async () => {
+  slug = s;
+  $('status').textContent = `${s} · 读取中（第一次会先排一版保底片，十几秒到半分钟）…`;
+  $('card').textContent = '…';
+  $('sheet').style.display = 'none'; $('film').style.display = 'none'; $('log').style.display = 'none';
+  show(await api('/api/next', {slug}));
+});
+
+$('refresh').onclick = () => loadFilms();
+$('copyRules').onclick = () => copy($('rules').textContent);
+$('copy').onclick = () => copy($('card').textContent);
+$('suggest').onclick = () => run(async () => {
+  if (/粗剪：删哪几块/.test($('card').textContent)) $('note').innerHTML = '<span class="ok">交上去了。粗剪卡全答完时程序要剪片、出字幕、排保底片，要等一两分钟…</span>';
+  const r = await api('/api/suggest', {slug});
+  if (r.noSuggest) { $('note').innerHTML = '<span class="bad">这张卡没有程序建议：带 ★ 的块要自己判断（或者贴给豆包），写进“删”或“留”再交</span>'; return; }
+  show(r);
+});
+$('send').onclick = () => run(async () => {
+  const a = $('answer').value.trim();
+  if (!a) { toast('先把豆包的回答贴进来'); return; }
+  // 最后一张粗剪卡交上去，程序要剪片、出字幕、排保底片，一两分钟
+  if (/粗剪：删哪几块/.test($('card').textContent)) $('note').innerHTML = '<span class="ok">交上去了。粗剪卡全答完时程序要剪片、出字幕、排保底片，要等一两分钟…</span>';
+  show(await api('/api/answer', {slug, answer: a}));
+});
+$('preview').onclick = () => run(async () => { const p = await api('/api/preview?slug=' + slug); $('note').innerHTML = ''; alert(p.text); });
+$('restart').onclick = () => { if (confirm(/粗剪：删哪几块/.test($('card').textContent) ? '粗剪重来？程序重新猜一遍删哪些话，答过的粗剪卡作废。' : '从程序排的保底片重来？已经答过的卡都作废。')) run(async () => show(await api('/api/next', {slug, restart: true}))); };
+
+const job = async (kind) => {
+  const j = await api('/api/' + kind, {slug});
+  const log = $('log');
+  log.style.display = 'block';
+  const tick = async () => {
+    const s = await api('/api/job?id=' + j.id);
+    log.textContent = s.out.split('\n').slice(-40).join('\n') || '开始了…';
+    log.scrollTop = log.scrollHeight;
+    if (!s.end) return setTimeout(tick, 2000);
+    if (s.code) { toast('没成功，看上面的输出'); return; }
+    if (kind === 'check') { $('sheet').src = '/api/sheet.jpg?slug=' + slug + '&t=' + Date.now(); $('sheet').style.display = 'block'; toast('检查完了：“必须改”是 0 就可以渲染'); }
+    else { $('film').src = '/api/film.mp4?slug=' + slug + '&t=' + Date.now(); $('film').style.display = 'block'; toast('出片了'); }
+  };
+  tick();
+};
+$('check').onclick = () => job('check').catch((e) => toast(e.message));
+$('render').onclick = () => job('render').catch((e) => toast(e.message));
+$('answer').addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) $('send').click(); });
+loadFilms().catch((e) => ($('films').textContent = '读不到片子：' + e.message));
+</script>
+</body>
+</html>

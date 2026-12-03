@@ -1,0 +1,37 @@
+node_modules/
+out/
+.parts/
+**/delivery/
+**/edit/stills/
+*.log
+.DS_Store
+Thumbs.db
+tools/asr/*.bin
+
+# 2026-11-28：一键出片那一套
+.remotion/
+koubo/config.local.json
+koubo/skills/dist/
+koubo/library/cases.json
+koubo/library/素材索引.json
+koubo/library/缺素材.json
+koubo/library/缺场景.json
+rough-cut/projects.json
+rough-cut/tools/bin/
+rough-cut/tools/models/
+rough-cut/tools/tools.json
+# 自己的片子（示例片除外）
+portrait/projects/*
+portrait/public/projects/*
+portrait/src/films/*
+!portrait/projects/demo/
+!portrait/public/projects/demo/
+!portrait/src/films/demo/
+
+# 安装脚本写的（国内镜像设置、渲染试图）
+**/.npmrc
+out/
+
+# 配音片 setup 从横版拷来的字体和音效（每台机器自己生成）
+narration/public/brand/
+narration/public/claude-kit/

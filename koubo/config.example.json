@@ -1,0 +1,8 @@
+{
+  "_说明": "复制成 config.local.json 再改（不进 git）。都可以不写：不写 musicEngine 就用仓库里的 tools/music-engine；不写 caseDirs 案例画面库只收你用 koubo cases add 加的素材和做过的片子里放过的真画面。路径可以写绝对路径，也可以相对 koubo 目录。",
+  "musicEngine": "../tools/music-engine",
+  "caseDirs": [],
+  "clients": [
+    {"match": "某客户品牌名|另一个客户", "masked": false, "note": "客户的片子没打码不进案例库；打过码的写 masked: true"}
+  ]
+}

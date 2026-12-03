@@ -1,0 +1,15 @@
+{
+  "_说明": "登记口播工程。root 相对本文件所在目录；projects 放每条片的 source/ edit/；public 是 Remotion 读素材的目录；films 是每条片的源码目录。想换位置就复制成 projects.json 再改。",
+  "portrait": {
+    "root": "../portrait",
+    "projects": "projects",
+    "public": "public/projects",
+    "films": "src/films"
+  },
+  "landscape": {
+    "root": "../landscape",
+    "projects": "projects",
+    "public": "public/projects",
+    "films": "src/films"
+  }
+}

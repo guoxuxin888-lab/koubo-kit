@@ -1,0 +1,7 @@
+{
+  "voiceGain": 0.5,
+  "srt": "source/字幕.srt",
+  "segments": [
+    {"talk": [0, 112.62]}
+  ]
+}
