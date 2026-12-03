@@ -1,4 +1,4 @@
-﻿# koubo-kit bootstrap for Windows: download the project, then run setup\install.ps1
+# koubo-kit bootstrap for Windows: download the project, then run setup\install.ps1
 #
 #   irm https://raw.githubusercontent.com/guoxuxin888-lab/koubo-kit/main/setup/bootstrap.ps1 | iex
 #
